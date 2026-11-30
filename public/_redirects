@@ -1,2 +1,8 @@
 /build/pages/about-page /build/pages/markdown-page/ 301
 /build/pages/about-page/ /build/pages/markdown-page/ 301
+
+# November 2026 Administration user interface page reorganization
+/content/administration-ui /content/administration-ui/setup 301
+/content/administration-ui/ /content/administration-ui/setup/ 301
+/content/setup-github-auth /content/administration-ui/setup-github-auth 301
+/content/setup-github-auth/ /content/administration-ui/setup-github-auth/ 301

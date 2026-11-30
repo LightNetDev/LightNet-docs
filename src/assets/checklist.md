@@ -44,8 +44,8 @@
   - [ ] Updated the [`about.md` page path and content](https://docs.lightnet.community/build/pages/markdown-page/)
   - [ ] Updated `/src/translations` as needed, including any missing [built-in LightNet translations](https://docs.lightnet.community/build/i18n/add-language/)
 - [ ] The site admin has removed or replaced all example content included with the starting template, including [media items](https://docs.lightnet.community/content/media-items/), [media types](https://docs.lightnet.community/content/media-types/), [categories](https://docs.lightnet.community/content/categories/), and [media collections](https://docs.lightnet.community/content/media-collections/).
-- [ ] The site admin has [configured the Admin UI](https://docs.lightnet.community/content/administration-ui/), including [GitHub authentication](https://docs.lightnet.community/content/setup-github-auth/).
-- [ ] The site admin has tested uploading a new item through the Admin UI.
+- [ ] The site admin has [configured the Administration UI](https://docs.lightnet.community/content/administration-ui/setup/), including [GitHub authentication](https://docs.lightnet.community/content/administration-ui/setup-github-auth/).
+- [ ] The site admin has tested uploading a new item through the Administration UI.
 
 ### Optional: File Storage
 
@@ -61,13 +61,13 @@
 
 ### Content Admin Onboarding
 
-- [ ] The site admin has configured the Admin UI to hide unnecessary fields or collections.
-- [ ] The content admin has successfully signed in to the Admin UI using their personal GitHub account.
-- [ ] The content admin has uploaded at least 10 media items using the Admin UI.
+- [ ] The site admin has configured the Administration UI to hide unnecessary fields or collections.
+- [ ] The content admin has successfully signed in to the Administration UI using their personal GitHub account.
+- [ ] The content admin has uploaded at least 10 media items using the Administration UI.
 - [ ] Content admins understand and accept responsibility for ensuring that only files they are authorized to use and distribute are uploaded.
 
 > [!IMPORTANT]
-> Continuing the setup is not recommended until the ministry has demonstrated that they can use the Admin UI successfully.
+> Continuing the setup is not recommended until the ministry has demonstrated that they can use the Administration UI successfully.
 
 ## 🎨 Phase 2: Customize the Site
 

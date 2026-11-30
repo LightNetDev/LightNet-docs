@@ -5,9 +5,8 @@ description: Learn how to manage the content of your media library.
 
 import { Aside } from "@astrojs/starlight/components"
 
-A LightNet site generates pages from content metadata structured with [Astro's content collections](https://docs.astro.build/en/guides/content-collections/) feature.
-Content collections organize different types of metadata into separate folders, each containing JSON files.
-The filename, excluding the `.json` suffix, serves as the item's unique identifier.
+LightNet uses JSON files in `src/content` to generate the site's pages. Each folder contains one type of content, and the filename, excluding the `.json` suffix, distinguishes one file from the others in that folder.
+LightNet uses [Astro content collections](https://docs.astro.build/en/guides/content-collections/) to organize and validate these files.
 
 <Aside type="note" title="Use URL friendly filenames">
 Use only lowercase `a-z` letters, numbers, and hyphens in content filenames. This avoids surprises with Astro's handling of identifiers.
@@ -15,8 +14,8 @@ Use only lowercase `a-z` letters, numbers, and hyphens in content filenames. Thi
 
 All content folders are located in `src/content`. LightNet uses the following content folders:
 
-- [media](/content/media-items): Each file in this folder describes a media item. This is the core of your media library. Media items
-  can reference other content files such as categories and collections.
+- [media](/content/media-items): Each file in this folder describes a media item. This is the core of your media library. Each media item
+  references one media type and may reference one or more categories.
 - [media-types](/content/media-types): These group media items by type. For example, "Video" and "Audio" could be media types.
   The media type also determines the layout of the media item details page.
 - [categories](/content/categories): Categories group your media items by topic. For example, "Theology", "Christian Living", and "Children" could be
@@ -26,8 +25,28 @@ All content folders are located in `src/content`. LightNet uses the following co
 
 ## Content editing
 
-You can edit the content files using your text editor. Astro automatically validates the structure of the content files.
-If you have a syntax error in your content files, the Astro development server shows you an error message in the terminal.
+LightNet supports three methods for editing content.
 
-Alternatively, you can use an [Administration User Interface](/content/administration-ui) (Administration UI) to edit the content files.
-This is especially useful if non-technical users need to manage the content.
+Site Administrators can use all three methods. Content Administrators use the production Administration UI.
+
+### Edit the content JSON files directly
+
+You can edit the content JSON files directly with a text editor. Astro validates the structure of these files
+when you run the development server with `pnpm dev` or build the site with `pnpm build`.
+If a file does not match the expected structure, Astro reports the validation error in the terminal.
+
+### Use the Administration UI
+
+<Aside title="Experimental" type="caution">
+The Administration UI is still experimental. It is safe to use in real projects,
+but it still lacks some quality-of-life improvements, such as more comprehensive
+validation for invalid content changes.
+</Aside>
+
+#### Use the Administration UI locally
+
+Site Administrators can use the [Administration user interface](/content/administration-ui/setup) (Administration UI) locally during development.
+
+#### Use the Administration UI at the site's production URL
+
+The Site Administrator sets up the production Administration UI so Content Administrators can manage content without editing JSON files directly.

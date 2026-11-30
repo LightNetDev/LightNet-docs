@@ -9,9 +9,14 @@ This guide shows you how to set up a GitHub App and configure a Cloudflare Worke
 
 Your site's Worker handles sign-in at `/_auth`. If you already use a separate authenticator, follow [Move an existing authenticator into your site](#move-an-existing-authenticator-into-your-site).
 
+<Aside title="Experimental" type="caution">
+The Administration UI is still experimental. This guide explains how to connect
+it to GitHub through a Cloudflare Worker.
+</Aside>
+
 ## Before you begin
 
-- Have a LightNet site with the [Administration UI](/content/administration-ui/) and a GitHub repository.
+- Have a LightNet site with the [Administration UI](/content/administration-ui/setup/) and a GitHub repository.
 - Use a GitHub account with permission to create and install a GitHub App for the repository owner. For an organization-owned repository, an organization owner can do both.
 - Deploy your site to Cloudflare Workers and make sure you can manage the Worker in the Cloudflare dashboard. See the [hosting guide](/deploy/hosting/).
 - Set `site` in `astro.config.mjs` to the public URL editors use, such as https://my-library.org. If your site uses its `workers.dev` address, use that URL.
