@@ -5,7 +5,7 @@ description: Learn how to manage the content of your media library.
 
 import { Aside } from "@astrojs/starlight/components"
 
-LightNet uses JSON files in `src/content` to generate the site's pages. Each folder contains one type of content, and the filename, excluding the `.json` suffix, distinguishes one file from the others in that folder.
+LightNet uses JSON files in the folders under `src/content` to generate the site's pages. Each folder contains one type of content, and the filename, excluding the `.json` suffix, distinguishes one file from the others in that folder.
 LightNet uses [Astro content collections](https://docs.astro.build/en/guides/content-collections/) to organize and validate these files.
 
 <Aside type="note" title="Use URL friendly filenames">
@@ -42,6 +42,8 @@ The Administration UI is still experimental. It is safe to use in real projects,
 but it still lacks some quality-of-life improvements, such as more comprehensive
 validation for invalid content changes.
 </Aside>
+
+The Administration UI is a graphical editor for creating, updating, and deleting content stored in JSON files under the site's content folders.
 
 #### Use the Administration UI locally
 
