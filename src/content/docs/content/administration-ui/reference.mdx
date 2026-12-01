@@ -54,7 +54,7 @@ default: `25`
 
 The maximum file size, in megabytes, that can be uploaded. The default is 25 MB, which aligns with Cloudflare's
 maximum file size.
-Lower this if you want editors to stay within a stricter content policy, or raise it only when your hosting and storage setup can support larger uploads.
+Lower this to keep Content Administrators within a stricter content policy, or raise it only when your hosting and storage setup can support larger uploads.
 
 ### `backend`
 
@@ -64,7 +64,7 @@ required: `false`
 
 This option configures the Git host the Administration UI connects to. LightNet currently supports GitLab and GitHub backends.
 Its fields map directly to the Sveltia CMS settings for GitHub or GitLab backends.
-Use this when editors should make changes through your hosted repository instead of accessing the project folder locally.
+Use this when Content Administrators should make changes through your hosted repository instead of accessing the project folder locally.
 
 #### `backend: "github"`
 
@@ -72,7 +72,7 @@ GitHub backend configuration has these options:
 
 - **name**: `"github"` (required) selects GitHub as the backend. Use this when your LightNet site is stored on GitHub.
 - **repo**: `string` (required) the GitHub repository path of your site. This tells the Administration UI exactly which repository to read from and commit to.
-- **branch**: `string` the branch used by the Administration UI. The default is `"main"`. Set this when your production content lives on a different default branch or when you want editors to work against a dedicated content branch.
+- **branch**: `string` the branch used by the Administration UI. The default is `"main"`. Set this when your production content lives on a different default branch or when you want Content Administrators to work against a dedicated content branch.
 - **baseUrl**: `string` the URL of the service that handles sign-in. The default is your site's origin followed by `/_auth`, such as `https://my-library.org/_auth`, which is where your site's Worker handles sign-in when you follow the [Connect the Administration UI to GitHub guide](/content/administration-ui/connect-github). Leave `baseUrl` unset to use your site's Worker. If you already have a separate authenticator, see [Move an existing authenticator into your site](/content/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site).
 
 See the [Sveltia CMS documentation](https://sveltiacms.app/en/docs/backends/github) for more details.
@@ -97,9 +97,17 @@ type: `object` \
 example: `{ useLanguagesCollection: true }` \
 required: `false`
 
-Optional experimental features for the Administration UI.
-If omitted, all experimental features remain disabled.
-Use this section when you want to try newer admin capabilities before they become part of the stable default setup.
+Optional configuration for experimental Administration UI features. If you omit this section, each option uses its documented default: options with a default of `false` remain disabled, while options with a default of `true` remain enabled.
+Use this section to try newer Administration UI capabilities before they become part of the stable configuration.
+
+These options affect different parts of the Administration UI:
+
+- **Language editing**: [`useLanguagesCollection`](#experimentaluselanguagescollection)
+- **Media item editor**: [`showContentLabelField`](#experimentalshowcontentlabelfield), [`showDateCreatedField`](#experimentalshowdatecreatedfield), [`hideAuthorsField`](#experimentalhideauthorsfield), [`showCommonIdField`](#experimentalshowcommonidfield), [`hideCategoriesField`](#experimentalhidecategoriesfield), and [`showSlugField`](#experimentalshowslugfield)
+- **Media types**: [`hideMediaTypesCollection`](#experimentalhidemediatypescollection)
+- **Categories**: [`hideCategoriesCollection`](#experimentalhidecategoriescollection)
+- **Media collections**: [`hideMediaCollectionsCollection`](#experimentalhidemediacollectionscollection)
+- **Other Administration UI features**: [`summaryLocale`](#experimentalsummarylocale) and [`fileStorage`](#experimentalfilestorage)
 
 #### `experimental.useLanguagesCollection`
 
@@ -109,9 +117,9 @@ required: `false` \
 default: `false`
 
 Enables Administration UI editing for LightNet languages through a root-level `languages.json` file.
-When this option is enabled, keep your `lightnet({ languages })` configuration and import the array from `./languages.json` in `astro.config.mjs`.
+When set to `true`, keep your `lightnet({ languages })` configuration and import the array from `./languages.json` in `astro.config.mjs`.
 The `languages.json` file must live at the root of the site repository.
-This is useful when non-developers need to manage language labels or enabled locales through the Administration UI instead of editing `astro.config.mjs` directly.
+This is useful when Content Administrators need to manage language labels or site languages through the Administration UI instead of editing `astro.config.mjs` directly.
 
 <Aside type="caution" title="Experimental option">
 This workflow is optional and experimental.
@@ -193,56 +201,6 @@ Create `languages.json` at the site root with the same array:
 ]
 ```
 
-#### `experimental.hideCategoriesCollection`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `categories` collection from the Administration UI.
-Use this when your taxonomy is managed only by developers, or when editors should assign existing categories without creating or editing category definitions.
-
-#### `experimental.hideMediaTypesCollection`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `media-types` collection from the Administration UI.
-Use this when your media types are part of a controlled site structure and editors should only choose from predefined types instead of maintaining them.
-
-#### `experimental.hideMediaCollectionsCollection`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `media-collections` collection from the Administration UI.
-Use this when collection structure is planned by the site team and ordinary editors only need to work on media items.
-
-#### `experimental.hideAuthorsField`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `authors` field in the media item editor.
-Use this when author metadata is not relevant for your library.
-
-#### `experimental.hideCategoriesField`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `categories` field in the media item editor.
-Use this when categories are not relevant for your library.
-
 #### `experimental.showContentLabelField`
 
 type: `boolean` \
@@ -250,9 +208,9 @@ example: `false` \
 required: `false` \
 default: `true`
 
-Shows the `content[].label` field in the media item editor.
-Keep this enabled when editors need a reader-friendly label for uploaded files or links instead of showing raw filenames or URLs. 
-Disable it when you want the content editor to stay as minimal as possible.
+Shows the `content[].label` field, displayed as **Visible Name**, in the Content section of the media item editor for file uploads and links. Content Administrators can use it to provide a locale-specific display name instead of showing the raw filename or URL. When set to `false`, the editor hides this field but does not remove existing `label` values from media item files.
+
+
 
 #### `experimental.showDateCreatedField`
 
@@ -261,9 +219,20 @@ example: `false` \
 required: `false` \
 default: `true`
 
-Shows the `dateCreated` field in the media item editor.
-Enable this when editors should control when an item appears to have been added to the library. 
-Disable it when you want LightNet to handle the date automatically and avoid manual date mistakes.
+Shows the `dateCreated` field in the Created On section of the media item editor. The default is `true`, allowing Content Administrators to choose the date when the item was added to the media library. When set to `false`, the Administration UI hides this field and fills `dateCreated` with the current date when creating a new item. Existing `dateCreated` values are preserved.
+
+
+
+#### `experimental.hideAuthorsField`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `authors` field, displayed as the Authors section, in the media item editor. The default is `false`, so Content Administrators can optionally add the names of people or organizations that created the media item. When set to `true`, the section is hidden, but existing `authors` values are preserved.
+
+
 
 #### `experimental.showCommonIdField`
 
@@ -273,8 +242,20 @@ required: `false` \
 default: `true`
 
 Shows the `commonId` field in the media item editor.
-Enable this when editors manage translated versions of the same media item and need to group them together across languages. 
-Disable it when your site is single-language or when translation grouping is handled by developers.
+When set to `true`, Content Administrators can group translated versions of the same media item across languages. When set to `false`, the field is hidden for sites where translation grouping is handled by developers or is not needed.
+
+
+
+#### `experimental.hideCategoriesField`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `categories` field, displayed as Categories, in the media item editor. The default is `false`, so Content Administrators can assign categories to media items. When set to `true`, the field is hidden, but existing `categories` values are preserved.
+
+
 
 #### `experimental.showSlugField`
 
@@ -284,10 +265,45 @@ required: `false` \
 default: `true`
 
 Shows the `slug` field editor for new entries.
-Enable this when editors need direct control over entry URLs and filenames.
+When set to `true`, Content Administrators can control entry URLs and filenames directly.
 Keep manually entered slugs lowercase and use only `a-z` letters, numbers, and hyphens.
 This avoids surprises with generated URLs and filenames.
-Disable it when you want slugs to be generated automatically from the entry title or name.
+When set to `false`, slugs are generated automatically from the entry title or name.
+
+
+#### `experimental.hideMediaTypesCollection`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `media-types` collection from the Administration UI.
+Use this when your media types are part of a controlled site structure and Content Administrators should only choose from predefined types instead of maintaining them.
+
+
+
+#### `experimental.hideCategoriesCollection`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `categories` collection from the Administration UI.
+Use this when your taxonomy is managed only by developers, or when Content Administrators should assign existing categories without creating or editing category definitions.
+
+
+
+#### `experimental.hideMediaCollectionsCollection`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `media-collections` collection from the Administration UI.
+Use this when collection structure is planned by the site team and Content Administrators only need to work on media items.
 
 #### `experimental.summaryLocale`
 
@@ -298,7 +314,7 @@ default: the site's default language
 
 Added in `@lightnet/sveltia-admin@4.2.0`.
 Sets the language used for entry summaries and translated labels in the Administration UI.
-Use this when editors need to identify entries in a different language from the site's default language.
+Use this when Content Administrators need to identify entries in a different language from the site's default language.
 
 The value must match the `code` of a configured site language.
 Make sure entry labels include a translation for this language.
@@ -321,43 +337,42 @@ type: `object` \
 example: `{ name: "cloudflare-r2", accessKeyId: "your-access-key-id", ... }` \
 required: `false`
 
-External file storage configuration for Administration UI uploads.
+<Aside type="note" title="Set up Cloudflare R2 first">
+These settings apply only to Cloudflare R2. Before enabling
+`experimental.fileStorage`, complete [Setup large file storage](/deploy/file-storage/).
+</Aside>
 
-Use this when your Git repository should not be used for file storage, or when your hosting setup needs larger uploads. For example, Cloudflare Workers only allows files up to 25 MB.
+This option configures external file storage for Administration UI uploads.
 
-LightNet currently supports Cloudflare R2 for this option.
-Because this feature is experimental, the configuration may change in future releases.
-See [Setup large file storage](/deploy/file-storage) for a full walkthrough.
-
-#### `experimental.fileStorage.name`
+##### `experimental.fileStorage.name`
 
 type: `"cloudflare-r2"` \
 required: `true`
 
 Selects Cloudflare R2 as the upload storage backend.
 
-#### `experimental.fileStorage.accessKeyId`
+##### `experimental.fileStorage.accessKeyId`
 
 type: `string` \
 required: `true`
 
 The R2 Access Key ID used for uploads.
 
-#### `experimental.fileStorage.bucket`
+##### `experimental.fileStorage.bucket`
 
 type: `string` \
 required: `true`
 
 The R2 bucket name used to store uploaded files.
 
-#### `experimental.fileStorage.accountId`
+##### `experimental.fileStorage.accountId`
 
 type: `string` \
 required: `true`
 
 Your Cloudflare account ID. LightNet uses it to construct the R2 API endpoint.
 
-#### `experimental.fileStorage.publicUrl`
+##### `experimental.fileStorage.publicUrl`
 
 type: `string` \
 required: `true`
@@ -365,7 +380,7 @@ required: `true`
 Public base URL used for previews and downloads of uploaded files.
 This is required because the R2 S3 API itself always requires authentication.
 
-#### `experimental.fileStorage.prefix`
+##### `experimental.fileStorage.prefix`
 
 type: `string` \
 example: `"uploads/"` \
