@@ -58,7 +58,7 @@ If the new address fails to load, check that the domain is active in the same Cl
 
 If editors sign in with GitHub, plan the switch for a time when nobody is editing. Ask editors to save their changes first because drafts stored in the browser are tied to the old address. Sign-in may be interrupted until the site deployment and the callback URL change are both in place.
 
-If you still use a separate authenticator, [move authentication into your site's Worker](/content/administration-ui/setup-github-auth/#move-an-existing-authenticator-into-your-site) before deploying the domain change.
+If you still use a separate authenticator, [move authentication into your site's Worker](/content/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site) before deploying the domain change.
 
 After the new address is live, open the existing GitHub App under the owning account's **Settings → Developer settings → GitHub Apps**. Set its first **Callback URL** to the new site URL followed by `/_auth/callback`, for example https://my-library.org/_auth/callback, and save. Keep using the existing app and its credentials.
 

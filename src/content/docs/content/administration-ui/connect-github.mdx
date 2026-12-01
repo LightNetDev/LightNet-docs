@@ -1,5 +1,5 @@
 ---
-title: Set up GitHub authentication
+title: Connect the Administration UI to GitHub
 description: Set up GitHub sign-in for editors who use the Administration UI.
 ---
 
@@ -171,3 +171,11 @@ Follow this procedure if your site is deployed to Cloudflare Workers and current
 | “GitHub client ID or secret is not configured” | Check `GITHUB_CLIENT_ID` in the authenticator's deployed `wrangler.jsonc` and `GITHUB_CLIENT_SECRET` in that Worker's settings. |
 | The sign-in window shows your site's 404 page | Check that `package.json` includes `@lightnet/sveltia-github-auth` and that the deployed `wrangler.jsonc` has the `main` and `run_worker_first` settings from step 2. |
 | Editors have to sign in again every eight hours | Check the authenticator's version of `@lightnet/sveltia-github-auth`. Versions before 1.2.0 can't refresh expiring access tokens. |
+
+## GitHub authentication roadmap
+
+<Aside>
+GitHub currently requires a server-side authentication step, so LightNet uses your site's Cloudflare Worker for sign-in.
+If GitHub adds client-only authentication, the LightNet GitHub authentication setup may change.
+Track [GitHub roadmap issue #1153](https://github.com/github/roadmap/issues/1153).
+</Aside>

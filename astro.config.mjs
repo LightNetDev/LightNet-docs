@@ -167,7 +167,10 @@ export default defineConfig({
                         label: "Set up the Administration user interface",
                         slug: "content/administration-ui/setup",
                       },
-                      { slug: "content/administration-ui/setup-github-auth" },
+                      {
+                        label: "Connect the Administration UI to GitHub",
+                        slug: "content/administration-ui/connect-github",
+                      },
                       {
                         label: "Configuration reference",
                         slug: "content/administration-ui/reference",
@@ -259,7 +262,7 @@ Key pages by task:
 - Build pages: [Pages fundamentals](https://docs.lightnet.community/build/pages/fundamentals/), [Customize homepage](https://docs.lightnet.community/build/pages/initialize-homepage/), [Query media items](https://docs.lightnet.community/build/pages/query-media-items/), [Custom components](https://docs.lightnet.community/build/pages/custom-components/), [Internal links](https://docs.lightnet.community/build/pages/create-internal-links/)
 - Page components: [Section](https://docs.lightnet.community/build/pages/section/), [HeroSection](https://docs.lightnet.community/build/pages/hero-section/), [MediaGallerySection](https://docs.lightnet.community/build/pages/media-gallery-section/), [CategoriesSection](https://docs.lightnet.community/build/pages/categories-section/), [SearchSection](https://docs.lightnet.community/build/pages/search-section/), [HighlightSection](https://docs.lightnet.community/build/pages/highlight-section/), [VideoPlayer](https://docs.lightnet.community/build/pages/video-player/), [MediaList](https://docs.lightnet.community/build/pages/media-list/), [SearchInput](https://docs.lightnet.community/build/pages/search-input/), [Footer](https://docs.lightnet.community/build/pages/footer/)
 - Manage content: [Content fundamentals](https://docs.lightnet.community/content/fundamentals/), [Media items](https://docs.lightnet.community/content/media-items/), [Media types](https://docs.lightnet.community/content/media-types/), [Categories](https://docs.lightnet.community/content/categories/), [Media collections](https://docs.lightnet.community/content/media-collections/)
-- Administration user interface: [Set up the Administration user interface](https://docs.lightnet.community/content/administration-ui/setup/), [Set up GitHub authentication](https://docs.lightnet.community/content/administration-ui/setup-github-auth/), [Configuration reference](https://docs.lightnet.community/content/administration-ui/reference/)
+- Administration user interface: [Set up the Administration user interface](https://docs.lightnet.community/content/administration-ui/setup/), [Connect the Administration UI to GitHub](https://docs.lightnet.community/content/administration-ui/connect-github/), [Configuration reference](https://docs.lightnet.community/content/administration-ui/reference/)
 - Deploy: [Hosting](https://docs.lightnet.community/deploy/hosting/), [Custom domain](https://docs.lightnet.community/deploy/custom-domain/), [Search engines](https://docs.lightnet.community/deploy/search-engines/), [Large file storage (R2)](https://docs.lightnet.community/deploy/file-storage/), [Analytics](https://docs.lightnet.community/deploy/analytics/)
 - Run and maintain: [Update your site](https://docs.lightnet.community/run/update/), [Monitor availability](https://docs.lightnet.community/run/monitor/), [Upgrade to v4](https://docs.lightnet.community/run/upgrade-to/v4/)
 - CLI: [Overview](https://docs.lightnet.community/cli/overview/), [check-files](https://docs.lightnet.community/cli/check-files/), [check-links](https://docs.lightnet.community/cli/check-links/), [check-translations](https://docs.lightnet.community/cli/check-translations/), [r2](https://docs.lightnet.community/cli/r2/), [setup-github-auth](https://docs.lightnet.community/cli/setup-github-auth/)

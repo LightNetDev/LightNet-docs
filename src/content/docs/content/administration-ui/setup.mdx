@@ -6,12 +6,10 @@ description: Learn how to add an Administration User Interface to your site.
 import { Steps, Aside } from "@astrojs/starlight/components";
 
 
-LightNet stores site content in JSON files. That works well for developers, but it can be less convenient for non-technical editors.
+LightNet stores site content in JSON files. That works well for Site Administrators, who are typically developers, but it can be less convenient for Content Administrators, who are not expected to edit JSON files directly.
 To make editing easier, LightNet includes an Administration User Interface (Administration UI).
 The Administration UI provides a graphical editor for creating, updating, and deleting content stored in JSON files under the site's content folders.
 Under the hood, it uses [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
-
-Changes made in the Administration UI are written either to your local file system or to a Git host.
 
 <Aside title="Experimental" type="caution">
 The Administration UI is still experimental.
@@ -23,16 +21,19 @@ It is safe to use in real projects, but it still lacks some quality-of-life impr
 Follow these steps to add the Administration UI to your LightNet project:
 
 <Aside>
-Your template may already include the Administration UI. For example, `example-template` ships with it preinstalled.
+Your template may already include the Administration UI. For example, the [example-template](https://github.com/LightNetDev/example-template) ships with it preinstalled.
 You can still follow this guide from the beginning if you want to verify the setup.
 </Aside>
 
 <Steps>
-1. **Install the integration**: From your project folder, install the LightNet Administration UI integration (`@lightnet/sveltia-admin`):
+1. **Install the integration**: From your project folder, check whether the LightNet Administration UI integration (`@lightnet/sveltia-admin`) is already installed:
     ```bash
+    # Check whether the integration is already installed.
+    pnpm list @lightnet/sveltia-admin --depth 0
+
+    # If it is not listed, install the integration.
     pnpm add @lightnet/sveltia-admin
     ```
-    Then add the integration to `astro.config.mjs`.
 1. **Add the minimum configuration**: Update `astro.config.mjs` to include both the LightNet integration and the Administration UI integration. Here is a minimal example:
 
     ```js title="astro.config.mjs" ins={1,10}
@@ -51,11 +52,11 @@ You can still follow this guide from the beginning if you want to verify the set
     ```
 </Steps>
 
-## Run the Administration UI
+## Use the Administration UI
 
 The Administration UI can save changes either to your local file system or to a Git host such as GitHub.
 
-### Accessing your local file system
+### Use a local repository
 
 Use this workflow when developing locally on your own computer.
 
@@ -65,7 +66,7 @@ Use this workflow when developing locally on your own computer.
     pnpm dev
     ```
     This starts the LightNet development server.
-2. **Open the Administration UI**: In Chrome or another Chromium-based browser, go to [localhost:4321/admin](http://localhost:4321/admin).
+2. **Open the Administration UI**: In Chrome or another Chromium-based browser, go to [localhost:4321/admin](http://localhost:4321/admin), or replace `/admin` with your [configured Administration UI path](/content/administration-ui/reference/#path).
 3. **Choose the local workflow**: Click the "Work with Local Repository" button.
 4. **Grant folder access**: When your browser prompts you, select your project folder and allow access.
 </Steps>
@@ -78,128 +79,30 @@ The online admin workflow works in all major browsers.
 </Aside>
 
 
-### Accessing a Git host
+### Use a Git host
 
 The Administration UI also supports editing content online.
-It does this by connecting to a Git host such as GitHub.
+It does this by connecting to a Git host such as [GitHub](/deploy/hosting/#set-up-github).
 When used this way, content changes are written as Git commits through the Git host's web API.
 Authentication is handled by the Git host as well, so you can manage editor access through repository permissions.
 
-This architecture has several advantages:
-- No need to deploy and maintain a custom backend API.
-- Security is handled by the Git host, including support for two-factor authentication.
-- Git history makes it easy to review changes and roll back when needed.
-- Git repositories can often be hosted at low or no cost.
+LightNet supports GitHub and GitLab as Git hosts.
 
-LightNet works with either GitHub and GitLab as Git hosts. We recommend GitHub for new LightNet projects.
-
-<Aside>
-GitHub does not yet support client-only authentication, so sign-in needs a small server-side step.
-LightNet runs it in your site's own Cloudflare Worker with `@lightnet/sveltia-github-auth`.
-GitHub is planning native support for client-only authentication in the future. Track progress in [GitHub roadmap issue #1153](https://github.com/github/roadmap/issues/1153).
+<Aside type="tip">
+We recommend GitHub for new LightNet projects.
 </Aside>
 
-#### Connect to GitHub
+Follow the [Connect the Administration UI to GitHub](/content/administration-ui/connect-github) steps to connect the Administration UI to a GitHub repository.
 
-Follow the [setup GitHub authentication guide](/content/administration-ui/setup-github-auth) to connect the Administration UI to a GitHub repository.
+## Remove the Administration UI
 
-<Aside>
-Even if you configure a GitHub backend, you can still use a local Administration UI workflow during development.
-</Aside>
+To remove the Administration UI from your project:
 
-## Edit languages through `languages.json`
+<Steps>
+1. **Remove the package**: From your project folder, run:
+    ```bash
+    pnpm remove @lightnet/sveltia-admin
+    ```
+2. **Remove the integration**: Delete the `lightnetSveltiaAdmin` import and integration from `astro.config.mjs`.
+</Steps>
 
-The Administration UI can also edit LightNet languages through a `languages.json` file at the root of your site.
-This is controlled by the experimental `useLanguagesCollection` option in `lightnetSveltiaAdmin(...)`.
-
-Enable the experimental option in `astro.config.mjs`:
-
-```ts title="astro.config.mjs"
-lightnetSveltiaAdmin({
-  experimental: {
-    useLanguagesCollection: true,
-  },
-})
-```
-
-When enabled, the Administration UI expects a `languages.json` file at the root of your LightNet site.
-
-<Aside type="caution" title="Experimental option">
-This workflow is optional and experimental.
-The option name and behavior may still change before the feature is finalized.
-</Aside>
-
-### Extract `languages.json`
-
-If your site currently defines `languages` inline inside `lightnet(...)`, move that array into a dedicated `languages.json` file and then import it back into `astro.config.mjs`.
-
-Before:
-
-```ts title="astro.config.mjs"
-import { defineConfig } from "astro/config"
-import lightnet from "lightnet"
-
-export default defineConfig({
-  integrations: [
-    lightnet({
-      languages: [
-        {
-          code: "en",
-          label: {
-            en: "English",
-            de: "Englisch"
-          },
-          isDefaultSiteLanguage: true,
-        },
-        {
-          code: "de",
-          label: {
-            en: "German",
-            de: "Deutsch",
-          },
-          isSiteLanguage: true,
-        },
-      ],
-    }),
-  ],
-})
-```
-
-After:
-
-```ts title="astro.config.mjs" {1,8}
-import languages from "./languages.json"
-import { defineConfig } from "astro/config"
-import lightnet from "lightnet"
-
-export default defineConfig({
-  integrations: [
-    lightnet({
-      languages
-    }),
-  ],
-})
-```
-
-Create `languages.json` at the site root with the same array:
-
-```json title="/languages.json"
-[
-  {
-    "code": "en",
-    "label": {
-      "en": "English",
-      "de": "Englisch"
-    },
-    "isDefaultSiteLanguage": true
-  },
-  {
-    "code": "de",
-    "label": {
-      "en": "German",
-      "de": "Deutsch"
-    },
-    "isSiteLanguage": true
-  }
-]
-```

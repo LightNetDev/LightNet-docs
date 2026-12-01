@@ -34,14 +34,16 @@ example: `"admin"` \
 required: `false` \
 default: `"admin"`
 
-The path where the Administration UI is available on your site. When using a [Git host](/content/administration-ui/setup/#accessing-a-git-host), change the path to make the Administration UI URL less guessable.
+The path where the Administration UI is available on your site. When using a [Git host](/content/administration-ui/setup/#use-a-git-host), change the path to make the Administration UI URL less guessable.
 
 ```js title="astro.config.mjs" ins={2-3}
 lightnetSveltiaAdmin({
   // Replace this example with a different random string for your site.
-  path: "gef3d6do-jxme2ngc",
+  path: "admin-gef3d6do-jxme2ngc",
 })
 ```
+
+For a local site running on port `4321`, this example makes the Administration UI available at `http://localhost:4321/admin-gef3d6do-jxme2ngc`.
 
 ### `maxFileSize`
 
@@ -71,7 +73,7 @@ GitHub backend configuration has these options:
 - **name**: `"github"` (required) selects GitHub as the backend. Use this when your LightNet site is stored on GitHub.
 - **repo**: `string` (required) the GitHub repository path of your site. This tells the Administration UI exactly which repository to read from and commit to.
 - **branch**: `string` the branch used by the Administration UI. The default is `"main"`. Set this when your production content lives on a different default branch or when you want editors to work against a dedicated content branch.
-- **baseUrl**: `string` the URL of the service that handles sign-in. The default is your site's origin followed by `/_auth`, such as `https://my-library.org/_auth`, which is where your site's Worker handles sign-in when you follow the [setup GitHub authentication guide](/content/administration-ui/setup-github-auth). Leave `baseUrl` unset to use your site's Worker. If you already have a separate authenticator, see [Move an existing authenticator into your site](/content/administration-ui/setup-github-auth/#move-an-existing-authenticator-into-your-site).
+- **baseUrl**: `string` the URL of the service that handles sign-in. The default is your site's origin followed by `/_auth`, such as `https://my-library.org/_auth`, which is where your site's Worker handles sign-in when you follow the [Connect the Administration UI to GitHub guide](/content/administration-ui/connect-github). Leave `baseUrl` unset to use your site's Worker. If you already have a separate authenticator, see [Move an existing authenticator into your site](/content/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site).
 
 See the [Sveltia CMS documentation](https://sveltiacms.app/en/docs/backends/github) for more details.
 
@@ -110,6 +112,86 @@ Enables Administration UI editing for LightNet languages through a root-level `l
 When this option is enabled, keep your `lightnet({ languages })` configuration and import the array from `./languages.json` in `astro.config.mjs`.
 The `languages.json` file must live at the root of the site repository.
 This is useful when non-developers need to manage language labels or enabled locales through the Administration UI instead of editing `astro.config.mjs` directly.
+
+<Aside type="caution" title="Experimental option">
+This workflow is optional and experimental.
+The option name and behavior may still change before the feature is finalized.
+</Aside>
+
+##### Move languages to `languages.json`
+
+If your site currently defines `languages` inline inside `lightnet(...)`, move that array into a dedicated `languages.json` file and then import it back into `astro.config.mjs`.
+
+Before:
+
+```ts title="astro.config.mjs"
+import { defineConfig } from "astro/config"
+import lightnet from "lightnet"
+
+export default defineConfig({
+  integrations: [
+    lightnet({
+      languages: [
+        {
+          code: "en",
+          label: {
+            en: "English",
+            de: "Englisch"
+          },
+          isDefaultSiteLanguage: true,
+        },
+        {
+          code: "de",
+          label: {
+            en: "German",
+            de: "Deutsch",
+          },
+          isSiteLanguage: true,
+        },
+      ],
+    }),
+  ],
+})
+```
+
+After:
+
+```ts title="astro.config.mjs" {1,8}
+import languages from "./languages.json"
+import { defineConfig } from "astro/config"
+import lightnet from "lightnet"
+
+export default defineConfig({
+  integrations: [
+    lightnet({
+      languages
+    }),
+  ],
+})
+```
+
+Create `languages.json` at the site root with the same array:
+
+```json title="/languages.json"
+[
+  {
+    "code": "en",
+    "label": {
+      "en": "English",
+      "de": "Englisch"
+    },
+    "isDefaultSiteLanguage": true
+  },
+  {
+    "code": "de",
+    "label": {
+      "en": "German",
+      "de": "Deutsch"
+    },
+    "isSiteLanguage": true
+  }
+]
+```
 
 #### `experimental.hideCategoriesCollection`
 

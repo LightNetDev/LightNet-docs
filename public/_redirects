@@ -4,5 +4,7 @@
 # November 2026 Administration user interface page reorganization
 /content/administration-ui /content/administration-ui/setup 301
 /content/administration-ui/ /content/administration-ui/setup/ 301
-/content/setup-github-auth /content/administration-ui/setup-github-auth 301
-/content/setup-github-auth/ /content/administration-ui/setup-github-auth/ 301
+/content/setup-github-auth /content/administration-ui/connect-github 301
+/content/setup-github-auth/ /content/administration-ui/connect-github/ 301
+/content/administration-ui/setup-github-auth /content/administration-ui/connect-github 301
+/content/administration-ui/setup-github-auth/ /content/administration-ui/connect-github/ 301
