@@ -164,11 +164,11 @@ export default defineConfig({
                     label: "Administration user interface",
                     items: [
                       {
-                        label: "Set up the Administration user interface",
+                        label: "Set up",
                         slug: "content/administration-ui/setup",
                       },
                       {
-                        label: "Connect the Administration UI to GitHub",
+                        label: "Connect to GitHub",
                         slug: "content/administration-ui/connect-github",
                       },
                       {

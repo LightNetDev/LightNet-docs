@@ -102,12 +102,106 @@ Use this section to try newer Administration UI capabilities before they become 
 
 These options affect different parts of the Administration UI:
 
-- **Language editing**: [`useLanguagesCollection`](#experimentaluselanguagescollection)
-- **Media item editor**: [`showContentLabelField`](#experimentalshowcontentlabelfield), [`showDateCreatedField`](#experimentalshowdatecreatedfield), [`hideAuthorsField`](#experimentalhideauthorsfield), [`showCommonIdField`](#experimentalshowcommonidfield), [`hideCategoriesField`](#experimentalhidecategoriesfield), and [`showSlugField`](#experimentalshowslugfield)
-- **Media types**: [`hideMediaTypesCollection`](#experimentalhidemediatypescollection)
-- **Categories**: [`hideCategoriesCollection`](#experimentalhidecategoriescollection)
-- **Media collections**: [`hideMediaCollectionsCollection`](#experimentalhidemediacollectionscollection)
-- **Other Administration UI features**: [`summaryLocale`](#experimentalsummarylocale) and [`fileStorage`](#experimentalfilestorage)
+- **Media item editor**: [`showContentLabelField`](#experimentalshowcontentlabelfield), [`showDateCreatedField`](#experimentalshowdatecreatedfield), [`hideAuthorsField`](#experimentalhideauthorsfield), [`showCommonIdField`](#experimentalshowcommonidfield), and [`hideCategoriesField`](#experimentalhidecategoriesfield)
+- **Administration UI left sidebar**: [`hideMediaTypesCollection`](#experimentalhidemediatypescollection), [`hideCategoriesCollection`](#experimentalhidecategoriescollection), and [`hideMediaCollectionsCollection`](#experimentalhidemediacollectionscollection)
+- **Other Administration UI features**: [`useLanguagesCollection`](#experimentaluselanguagescollection), [`showSlugField`](#experimentalshowslugfield), [`summaryLocale`](#experimentalsummarylocale), and [`fileStorage`](#experimentalfilestorage)
+
+#### `experimental.showContentLabelField`
+
+type: `boolean` \
+example: `false` \
+required: `false` \
+default: `true`
+
+Shows the `content[].label` field, displayed as **Visible Name**, in the Content section of the media item editor for file uploads and links. Content Administrators can use it to provide a locale-specific display name instead of showing the raw filename or URL. When set to `false`, the editor hides this field but does not remove existing `label` values from media item files.
+
+
+
+#### `experimental.showDateCreatedField`
+
+type: `boolean` \
+example: `false` \
+required: `false` \
+default: `true`
+
+Shows the `dateCreated` field in the Created On section of the media item editor. The default is `true`, allowing Content Administrators to choose the date when the item was added to the media library. When set to `false`, the Administration UI hides this field and fills `dateCreated` with the current date when creating a new item. Existing `dateCreated` values are preserved.
+
+
+
+#### `experimental.hideAuthorsField`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `authors` field, displayed as the Authors section, in the media item editor. The default is `false`, so Content Administrators can optionally add the names of people or organizations that created the media item. When set to `true`, the section is hidden, but existing `authors` values are preserved.
+
+
+
+#### `experimental.showCommonIdField`
+
+type: `boolean` \
+example: `false` \
+required: `false` \
+default: `true`
+
+Shows the `commonId` field in the media item editor.
+When set to `true`, Content Administrators can group translated versions of the same media item across languages. When set to `false`, the field is hidden for sites where translation grouping is handled by developers or is not needed.
+
+
+
+#### `experimental.hideCategoriesField`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `categories` field, displayed as Categories, in the media item editor. The default is `false`, so Content Administrators can assign categories to media items. When set to `true`, the field is hidden, but existing `categories` values are preserved.
+
+
+
+---
+
+**Administration UI left sidebar**
+
+#### `experimental.hideMediaTypesCollection`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `media-types` collection, displayed as Media Types, from the Administration UI's left sidebar. The default is `false`, so Content Administrators can create and edit media type definitions. When set to `true`, the collection is hidden and Content Administrators cannot create or edit those definitions through the Administration UI. Existing media type files are preserved.
+
+
+
+#### `experimental.hideCategoriesCollection`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `categories` collection, displayed as Categories, from the Administration UI's left sidebar. The default is `false`, so Content Administrators can create and edit category definitions. When set to `true`, the collection is hidden and Content Administrators cannot create or edit those definitions through the Administration UI. Existing category files are preserved.
+
+
+
+#### `experimental.hideMediaCollectionsCollection`
+
+type: `boolean` \
+example: `true` \
+required: `false` \
+default: `false`
+
+Hides the `media-collections` content folder, displayed as Media Collections, from the Administration UI's left sidebar. The default is `false`, so Content Administrators can create and edit Media Collection entries. When set to `true`, the content folder is hidden and Content Administrators cannot create or edit those entries through the Administration UI. Existing media collection files are preserved.
+
+---
+
+**Other Administration UI features**
+
+The following settings affect other Administration UI behavior.
 
 #### `experimental.useLanguagesCollection`
 
@@ -201,62 +295,6 @@ Create `languages.json` at the site root with the same array:
 ]
 ```
 
-#### `experimental.showContentLabelField`
-
-type: `boolean` \
-example: `false` \
-required: `false` \
-default: `true`
-
-Shows the `content[].label` field, displayed as **Visible Name**, in the Content section of the media item editor for file uploads and links. Content Administrators can use it to provide a locale-specific display name instead of showing the raw filename or URL. When set to `false`, the editor hides this field but does not remove existing `label` values from media item files.
-
-
-
-#### `experimental.showDateCreatedField`
-
-type: `boolean` \
-example: `false` \
-required: `false` \
-default: `true`
-
-Shows the `dateCreated` field in the Created On section of the media item editor. The default is `true`, allowing Content Administrators to choose the date when the item was added to the media library. When set to `false`, the Administration UI hides this field and fills `dateCreated` with the current date when creating a new item. Existing `dateCreated` values are preserved.
-
-
-
-#### `experimental.hideAuthorsField`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `authors` field, displayed as the Authors section, in the media item editor. The default is `false`, so Content Administrators can optionally add the names of people or organizations that created the media item. When set to `true`, the section is hidden, but existing `authors` values are preserved.
-
-
-
-#### `experimental.showCommonIdField`
-
-type: `boolean` \
-example: `false` \
-required: `false` \
-default: `true`
-
-Shows the `commonId` field in the media item editor.
-When set to `true`, Content Administrators can group translated versions of the same media item across languages. When set to `false`, the field is hidden for sites where translation grouping is handled by developers or is not needed.
-
-
-
-#### `experimental.hideCategoriesField`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `categories` field, displayed as Categories, in the media item editor. The default is `false`, so Content Administrators can assign categories to media items. When set to `true`, the field is hidden, but existing `categories` values are preserved.
-
-
-
 #### `experimental.showSlugField`
 
 type: `boolean` \
@@ -264,46 +302,7 @@ example: `false` \
 required: `false` \
 default: `true`
 
-Shows the `slug` field editor for new entries.
-When set to `true`, Content Administrators can control entry URLs and filenames directly.
-Keep manually entered slugs lowercase and use only `a-z` letters, numbers, and hyphens.
-This avoids surprises with generated URLs and filenames.
-When set to `false`, slugs are generated automatically from the entry title or name.
-
-
-#### `experimental.hideMediaTypesCollection`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `media-types` collection from the Administration UI.
-Use this when your media types are part of a controlled site structure and Content Administrators should only choose from predefined types instead of maintaining them.
-
-
-
-#### `experimental.hideCategoriesCollection`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `categories` collection from the Administration UI.
-Use this when your taxonomy is managed only by developers, or when Content Administrators should assign existing categories without creating or editing category definitions.
-
-
-
-#### `experimental.hideMediaCollectionsCollection`
-
-type: `boolean` \
-example: `true` \
-required: `false` \
-default: `false`
-
-Hides the `media-collections` collection from the Administration UI.
-Use this when collection structure is planned by the site team and Content Administrators only need to work on media items.
+Shows the `slug` field editor in the Administration UI's right sidebar for entries in the Media Items, Media Types, Categories, and Media Collections collections. The default is `true`, so Content Administrators can control entry URLs and filenames directly. When set to `false`, the Administration UI hides the slug field and generates slugs automatically. Existing entry slugs are preserved.
 
 #### `experimental.summaryLocale`
 
@@ -313,8 +312,7 @@ required: `false` \
 default: the site's default language
 
 Added in `@lightnet/sveltia-admin@4.2.0`.
-Sets the language used for entry summaries and translated labels in the Administration UI.
-Use this when Content Administrators need to identify entries in a different language from the site's default language.
+Sets the language the Administration UI uses when it displays a translated value as a compact summary or relation label. In the Media Item editor, this includes collapsed translated fields such as **Visible Name** in the **Content** section and relation labels such as **Categories** and **Media Type**. For example, with `summaryLocale: "en"`, these values use English labels.
 
 The value must match the `code` of a configured site language.
 Make sure entry labels include a translation for this language.
@@ -330,6 +328,8 @@ lightnetSveltiaAdmin({
   },
 })
 ```
+
+See also Sveltia CMS documentation for [Object Field summaries](https://sveltiacms.app/docs/fields/object#summary) and [Relation Field display fields](https://sveltiacms.app/docs/fields/relation#display-fields).
 
 #### `experimental.fileStorage`
 
