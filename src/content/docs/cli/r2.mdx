@@ -3,6 +3,8 @@ title: r2
 description: List, copy, move, and remove files in a Cloudflare R2 bucket.
 ---
 
+import { Aside } from "@astrojs/starlight/components"
+
 The `r2` command is part of the [LightNet CLI](/cli/overview).
 
 ```bash
@@ -196,6 +198,12 @@ pnpm lightnet r2 rm [options] <path...>
 
 Deletes files and directories from the configured R2 bucket. Confirmation is required by default.
 
+<Aside type="danger" title="Deleted files can't be restored">
+`pnpm lightnet r2 rm` permanently deletes files from R2. Cloudflare R2 has no trash or undo, so you can't recover deleted files through Cloudflare.
+
+Check the paths before you confirm, and be especially careful with `-r` and `-f`. Keep your own backup of any files you might need again.
+</Aside>
+
 #### Examples
 
 Delete one file:
@@ -241,7 +249,7 @@ pnpm lightnet r2 rm -r /
 ```
 
 Removing a directory without `-r` or `--recursive` fails, like Unix `rm`.
-Be careful with recursive deletion. It removes matching objects under that R2 path.
+Recursive deletion removes every object under that R2 path.
 Bucket root cleanup is specially protected: `pnpm lightnet r2 rm -rf /` still requires interactive confirmation, and non-interactive root cleanup requires the long `--force` flag.
 
 #### Options
