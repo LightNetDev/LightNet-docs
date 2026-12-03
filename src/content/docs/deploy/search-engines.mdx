@@ -169,3 +169,11 @@ Sitemap: https://example.com/sitemap-index.xml
 
 Replace `https://example.com/` with your site's URL, including any base path.
 Adjust the crawling rules for your needs, but allow search engines to crawl pages that use `noindex` so they can read that directive.
+
+### Link previews and structured data
+
+Each media item details page includes metadata that describes the media item to other sites.
+LightNet adds it automatically, so you don't need to configure anything:
+
+- **Open Graph and Twitter Card tags**: Social networks and messaging apps use these to show a preview with the title, description, and image when someone shares a link. To use the cover image instead of a generated preview image, set [`disableOpenGraphImages`](/build/configuration/reference#disableopengraphimages).
+- **JSON-LD structured data**: Search engines use this to understand what a media item is, such as a book or a video. To describe your media items more precisely, set [`schemaType`](/content/media-types#schematype) on their media types.
