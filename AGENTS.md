@@ -15,3 +15,15 @@ Before editing any page, read `style-guide.md`.
 
 - When reviewing terminology, skip pages with `draft: true` unless asked otherwise.
 - CI runs CSpell with `cspell.json`; don't run it locally. For a legitimate project term, add its lowercase spelling to `words` instead of disabling the check.
+
+## Internal documentation links
+
+Use site-relative links in rendered documentation pages, such as
+`/content/administration-ui/setup`.
+
+Do not hard-code `https://docs.lightnet.community` or a preview `workers.dev`
+host in page content. Reusable content intended to be copied outside the site,
+such as `src/assets/checklist.md`, may use absolute canonical documentation URLs
+so its links continue to work when pasted elsewhere. Otherwise, use absolute
+URLs only for external sites or explicit local-site examples such as
+`http://localhost:4321`.
