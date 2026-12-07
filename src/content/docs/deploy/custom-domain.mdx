@@ -34,7 +34,7 @@ If Content Administrators currently use the Administration UI at the `workers.de
 ## Configure the custom domain
 
 <Steps>
-1. In `wrangler.jsonc`, add a Custom Domain entry to the `routes` array. Set `pattern` to your hostname, such as `my-library.org`.
+1. In `wrangler.jsonc`, add a Custom Domain entry to the `routes` array. Set `pattern` to your hostname, such as `my-library.org`. See Cloudflare's [Custom Domains documentation](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
     ```jsonc title="wrangler.jsonc" ins={4-9}
     {
@@ -48,8 +48,6 @@ If Content Administrators currently use the Administration UI at the `workers.de
       ]
     }
     ```
-
-    See Cloudflare's [Custom Domains documentation](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
 2. In `astro.config.mjs`, set `site` to the Custom Domain's full HTTPS URL, such as `https://my-library.org`. Astro uses this value to generate canonical URLs and the sitemap. See Astro's [site configuration option](https://docs.astro.build/en/reference/configuration-reference/#site).
 
