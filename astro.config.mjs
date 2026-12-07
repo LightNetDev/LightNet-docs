@@ -172,6 +172,10 @@ export default defineConfig({
                         slug: "content/administration-ui/connect-github",
                       },
                       {
+                        label: "Change the domain",
+                        slug: "content/administration-ui/change-domain",
+                      },
+                      {
                         label: "Configuration reference",
                         slug: "content/administration-ui/reference",
                       },
