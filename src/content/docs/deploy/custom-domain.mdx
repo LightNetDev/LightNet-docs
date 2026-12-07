@@ -5,12 +5,12 @@ description: Connect a custom domain to your LightNet Site on Cloudflare Workers
 
 import { Aside, Steps } from "@astrojs/starlight/components";
 
-Instead of using its Cloudflare-provided `workers.dev` address, set up a custom domain for your LightNet site that gives your ministry a recognizable address to share with visitors.
+Set up a custom domain as the public address for your LightNet site, giving your ministry a recognizable address to share with visitors.
 
 Your site must already be running on [Cloudflare Workers](/deploy/hosting/#set-up-cloudflare-workers).
 
 ## Choose a site address
-Choose the domain and hostname you'll share with visitors, such as https://my-library.org or https://my-media-library.my-domain.org.
+Choose the domain and hostname you'll share with visitors, such as https://my-library.org.
 
 If you already have a domain, check who manages its DNS and what other sites or services use it. Cloudflare's free plan requires Cloudflare to manage the entire domain's DNS and act as its reverse proxy. Cloudflare paid plans may offer suitable options if your ministry needs to keep another DNS provider. See Cloudflare's [DNS setups guide](https://developers.cloudflare.com/dns/zone-setups/).
 
@@ -19,18 +19,18 @@ Options:
 1. **Buying a new domain.** We recommend purchasing it through Cloudflare Registrar in the same Cloudflare account as your Worker. This keeps registration and DNS in one place and skips the nameserver setup. Follow Cloudflare's [Register a new domain](https://developers.cloudflare.com/registrar/get-started/register-domain/) guide.
 1. **Using a domain you already own.** Follow Cloudflare's [Onboard a domain](https://developers.cloudflare.com/fundamentals/manage-domains/add-site/) guide.
 
-## Connect the domain and deploy
+## Configure the custom domain
 
-<Aside type="caution" title="Update GitHub sign-in">
+<Aside type="caution" title="Plan the Administration UI change">
 
-If Content Administrators currently sign in with GitHub through the `workers.dev` address, review [Update Administration UI sign-in](#update-administration-ui-sign-in) before you deploy.
+If Content Administrators currently use the Administration UI at the `workers.dev` address, schedule the domain change for a time when nobody is editing. They should save their work first because drafts stored in the browser are tied to the old address.
+
+Complete the [Update Administration UI sign-in](#update-administration-ui-sign-in) steps immediately after the new domain is deployed.
 
 </Aside>
 
-Use the same hostname in the Cloudflare Worker configuration and in your site's public URL.
-
 <Steps>
-1. In `wrangler.jsonc`, add a Custom Domain entry to `routes`. If you already have a `routes` array, add the entry to it. For `pattern`, enter just the hostname, such as `my-library.org`.
+1. In `wrangler.jsonc`, add a Custom Domain entry to the `routes` array. Set `pattern` to your hostname, such as `my-library.org`.
 
     ```jsonc title="wrangler.jsonc" ins={4-9}
     {
@@ -45,11 +45,9 @@ Use the same hostname in the Cloudflare Worker configuration and in your site's 
     }
     ```
 
-    Cloudflare creates the DNS record and issues the HTTPS certificate when you deploy. See [Cloudflare Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+    See Cloudflare's [Custom Domains documentation](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
 
-    The root domain and `www` are separate hostnames. To send visitors from one to the other, [set up a redirect](https://developers.cloudflare.com/fundamentals/manage-domains/manage-subdomains/#set-up-redirects).
-
-2. In `astro.config.mjs`, set `site` to the full HTTPS address. Astro uses this public URL when it generates canonical URLs and the sitemap. See [Astro's `site` option](https://docs.astro.build/en/reference/configuration-reference/#site).
+2. In `astro.config.mjs`, set `site` to the Custom Domain's full HTTPS URL, such as `https://my-library.org`. Astro uses this value to generate canonical URLs and the sitemap. See Astro's [site configuration option](https://docs.astro.build/en/reference/configuration-reference/#site).
 
     ```js title="astro.config.mjs" ins={3}
     // ...
@@ -59,19 +57,17 @@ Use the same hostname in the Cloudflare Worker configuration and in your site's 
     });
     ```
 
-3. Commit and push both config changes to the branch Cloudflare deploys from. Wait for the deployment to succeed.
-4. Open the new HTTPS address. Check that the home page and a few inner pages load, and that navigation and media work. If you set up a second hostname to redirect visitors, check that it lands on the chosen address.
+3. Commit and push these configuration changes. Wait for the deployment to complete successfully. Cloudflare creates the DNS record and issues the HTTPS certificate as part of the deployment.
+4. Open the new HTTPS address. Check that the home page and a few inner pages load, and that navigation and media work.
 </Steps>
 
-If the new address fails to load, check that the domain is active in the same Cloudflare account and that the hostname appears under your Worker's **Domains**. An existing CNAME record for that hostname can prevent Cloudflare from adding it as a Custom Domain. If the domain is connected and HTTPS still fails, give Cloudflare a few minutes to issue the certificate. See [Cloudflare Workers Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+If the new address fails to load, check that the domain is active in the same Cloudflare account and that the hostname appears under your Worker's **Domains**. An existing CNAME record for that hostname can prevent Cloudflare from adding it as a Custom Domain. If the domain is connected and HTTPS still fails, give Cloudflare a few minutes to issue the certificate.
 
 ## Update Administration UI sign-in
-
-If Content Administrators sign in with GitHub, plan the switch for a time when nobody is editing. Ask Content Administrators to save their changes first because drafts stored in the browser are tied to the old address. Sign-in may be interrupted until the site deployment and the callback URL change are both in place.
-
-If you still use a separate authenticator, [move authentication into your site's Worker](/content/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site) before deploying the domain change.
 
 After the new address is live, open the existing GitHub App under the owning account's **Settings → Developer settings → GitHub Apps**. Set its first **Callback URL** to the new site URL followed by `/_auth/callback`, for example https://my-library.org/_auth/callback, and save. Keep using the existing app and its credentials.
 
 Open the Administration UI at the new address, for example https://my-library.org/admin. Use your [configured Administration UI path](/content/administration-ui/reference/#path) if it is different from `/admin`. Sign in and check that the page opens at the new address. If sign-in opens the old address, check the GitHub App's first callback URL.
+
+If you still use a separate authenticator, [move authentication into your site's Worker](/content/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site) before deploying the domain change. After deployment, return here to update the GitHub App's callback URL.
 
