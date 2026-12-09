@@ -141,6 +141,13 @@ For sign-in through your site's Worker, use the public URL in `site`. That's whe
 
 Give each editor write access to the site's GitHub repository, either as a collaborator or through an organization team. Editors sign in with their own GitHub accounts and authorize the app the first time.
 
+When the repository belongs to an organization, editors must also be members of that organization. The GitHub App is private because it can be installed only on the owning account, and GitHub lets only members of the owning organization authorize a private app. Outside collaborators see a GitHub 404 page during sign-in, even with write access to the repository.
+
+To let an outside collaborator sign in, do one of the following:
+
+- Invite them to the organization as a member. Members get the organization's base repository permission, so check that it doesn't grant access to repositories they shouldn't see.
+- Make the GitHub App public in its settings under **Advanced → Make public**. Any GitHub user can then authorize the app, but only accounts with write access to the repository can save changes.
+
 ## Move an existing authenticator into your site
 
 Follow this procedure if your site is deployed to Cloudflare Workers and currently uses a separate authenticator.
@@ -160,6 +167,7 @@ Follow this procedure if your site is deployed to Cloudflare Workers and current
 | What you see | What to check |
 | --- | --- |
 | “You don't have access to the repository” | Open the GitHub App's **Install App** settings and confirm that the app is installed on your site's repository. Also check that the GitHub account you're signing in with has write access. |
+| The sign-in window shows a GitHub 404 page | Check that the editor is a member of the organization that owns the GitHub App, not only an outside collaborator. See [Give other editors access](#give-other-editors-access). |
 | “Your domain is not allowed to use the authenticator” | Open the Administration UI on the public URL in `site`. |
 | The sign-in window opens your old URL or shows “Your Git backend is not supported by the authenticator” | Check the GitHub App's first callback URL. See [Switch to your own domain](/deploy/custom-domain/). |
 | “Variables cannot be added to a Worker that only has static assets” | Wait for the deployment that includes `main` in `wrangler.jsonc` to succeed, then add the secret again. |
