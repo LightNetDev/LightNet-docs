@@ -3,6 +3,9 @@ title: Media library structure
 description: Understand the structure and configuration of a LightNet-powered media library
 ---
 
+import { Image } from "astro:assets"
+import searchPageMobile from "./images/searchpage-mobile.webp"
+
 This page explains the structure of a media library built with LightNet and the implementation
 details relevant to Site Administrators. It also explains key **LightNet terminology** used
 throughout the documentation.
@@ -57,9 +60,25 @@ The Search Page is accessible from the [**Header Bar**](#header-bar) by clicking
 **search magnifier icon**. It supports:
 
 - Text searches for media items
-- Filtering by [**Content Language**](/content/media-items#language), [**Media Type**](/content/media-types), or [**Categories**](/content/categories)
+- Filtering by:
+  - [**Content Language**](/content/media-items#language), when the media library contains media in more than one content language
+  - [**Media Type**](/content/media-types), when the media library uses more than one media type
+  - [**Categories**](/content/categories), when the site has at least one category
 
-![Search page with a text search input, Language, Type, and Category filter dropdowns, and a list of results. Each result shows a cover image, media type icon, title, author, content language, categories, and a shortened description](./images/searchpage.webp)
+On wide screens, available filters appear in a sidebar next to the results.
+
+![Search page on a wide screen: a Filters sidebar with a Clear all link, a search input, and Language, Type, and Category options, with English and Book selected and options without matching results grayed out; next to it, a results count of 6 above a list of books. Each result shows a cover image, media type icon, title, author, categories, and a shortened description](./images/searchpage.webp)
+
+On narrow screens, when filters are available, a "Filters" button opens them. If no filters apply to the site, LightNet does not show the button. Active filters appear as labels above the results. For example, selected filters might appear as `English ×` and `Book ×`. Each label can be removed individually.
+
+<Image
+  src={searchPageMobile}
+  alt="Search page on a narrow screen: a search input with a Filters button next to it, the active filters English and Book shown as labels with a remove icon, and a results count of 6 above a list of books"
+  width={360}
+  densities={[1, 2]}
+/>
+
+Filter options that would return no results with the other selected filters are disabled.
 
 ## Media item details page
 
