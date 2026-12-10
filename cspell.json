@@ -38,5 +38,8 @@
     "skills",
     "pnpm-lock.yaml",
     "pnpm-workspace.yaml"
+  ],
+  "ignoreRegExpList": [
+    "/admin-[a-z0-9]+-[a-z0-9]+/g"
   ]
 }
