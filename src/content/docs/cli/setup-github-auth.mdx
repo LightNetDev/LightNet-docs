@@ -20,7 +20,7 @@ Setting up sign-in by hand means filling in about ten settings on GitHub's form,
 
 The command takes care of these details:
 
-- **Correct GitHub App settings.** It builds the callback URL from your `site` option and fills in GitHub's form with the settings LightNet needs. The app gets only read and write access to repository contents, and can be installed only on your site's organization. The app is private, so only organization members can sign in. Give content administrators access through the organization, as described in [Give content administrators access](/content/setup-github-auth/#give-content-administrators-access).
+- **Correct GitHub App settings.** It builds the callback URL from your `site` option and fills in GitHub's form with the settings LightNet needs. The app gets only read and write access to repository contents, and can be installed only on your site's organization. The app is private, so only organization members can sign in. Give Content Administrators access through the organization, as described in [Give Content Administrators access](/content/setup-github-auth/#give-content-administrators-access).
 - **No copying of the client ID.** GitHub hands the client ID directly to the CLI, which writes it to `wrangler.jsonc`.
 - **Safe changes to `wrangler.jsonc`.** It adds the settings for the sign-in Worker, keeps your comments, and doesn't add settings twice. If your Worker already runs a different script, it warns you instead of overwriting it.
 - **Missing package added.** It adds `@lightnet/sveltia-github-auth` to your site if it isn't installed yet.
