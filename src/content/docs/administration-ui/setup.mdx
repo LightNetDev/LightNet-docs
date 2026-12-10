@@ -5,7 +5,6 @@ description: Learn how to add an Administration UI to your site.
 
 import { Steps, Aside } from "@astrojs/starlight/components";
 
-
 LightNet stores site content in JSON files. That works well for Site Administrators, who are typically developers, but it can be less convenient for Content Administrators, who are not expected to edit JSON files directly.
 To make editing easier, LightNet includes an Administration UI.
 The Administration UI provides a browser-based content editor for creating, updating, and deleting content stored in JSON files under the site's content folders.
@@ -41,13 +40,13 @@ You can still follow this guide from the beginning if you want to verify the set
     import { defineConfig } from "astro/config"
     import lightnet from "lightnet"
 
-    export default defineConfig({ 
+    export default defineConfig({
       integrations: [
         lightnet({
             //...
         }),
         lightnetSveltiaAdmin({})
-      ]    
+      ]
     });
     ```
 </Steps>
