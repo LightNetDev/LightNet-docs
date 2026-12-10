@@ -23,11 +23,11 @@ Options:
 
 <Aside type="caution">
 
-This section applies only to sites that already use the experimental [Administration UI](/content/fundamentals/#use-the-administration-ui).
+This section applies only to sites that already use the experimental [Administration UI](/administration-ui/setup).
 
 </Aside>
 
-If your site uses a separate authenticator, [move authentication into your site's Worker](/content/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site) before deploying the domain change.
+If your site uses a separate authenticator, [move authentication into your site's Worker](/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site) before deploying the domain change.
 
 If Content Administrators currently use the Administration UI at the `workers.dev` address, schedule the domain change for a time when nobody is editing. They should save their work first because drafts stored in the browser are tied to the old address.
 
@@ -61,7 +61,7 @@ If Content Administrators currently use the Administration UI at the `workers.de
 
 3. Commit and push these configuration changes. Wait for the deployment to complete successfully. Cloudflare creates the DNS record and issues the HTTPS certificate as part of the deployment.
 4. Open the new HTTPS address. Check that the home page and a few inner pages load, and that navigation and media work.
-5. If your site uses the experimental Administration UI, complete the [Change the Administration UI domain](/content/administration-ui/change-domain/) steps.
+5. If your site uses the experimental Administration UI, complete the [Change the Administration UI domain](/administration-ui/change-domain/) steps.
 </Steps>
 
 If the new address fails to load, check that the domain is active in the same Cloudflare account and that the hostname appears under your Worker's **Domains**. An existing CNAME record for that hostname can prevent Cloudflare from adding it as a Custom Domain. If the domain is connected and HTTPS still fails, give Cloudflare a few minutes to issue the certificate.

@@ -19,7 +19,7 @@ Before editing any page, read `style-guide.md`.
 ## Internal documentation links
 
 Use site-relative links in rendered documentation pages, such as
-`/content/administration-ui/setup`.
+`/administration-ui/setup`.
 
 Do not hard-code `https://docs.lightnet.community` or a preview `workers.dev`
 host in page content. Reusable content intended to be copied outside the site,

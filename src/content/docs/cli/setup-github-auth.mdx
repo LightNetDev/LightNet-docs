@@ -11,8 +11,8 @@ The `setup-github-auth` command is part of the [LightNet CLI](/cli/overview).
 pnpm lightnet setup-github-auth
 ```
 
-Use this command to set up GitHub sign-in for the [Administration UI](/content/administration-ui/setup/). It creates a GitHub App for your site and configures your site's Cloudflare Worker to handle sign-in under `/_auth`.
-The [Connect the Administration UI to GitHub](/content/administration-ui/connect-github/) guide explains the whole setup, including the steps before and after this command.
+Use this command to set up GitHub sign-in for the [Administration UI](/administration-ui/setup/). It creates a GitHub App for your site and configures your site's Cloudflare Worker to handle sign-in under `/_auth`.
+The [Connect the Administration UI to GitHub](/administration-ui/connect-github/) guide explains the whole setup, including the steps before and after this command.
 
 ## Why use the CLI
 
@@ -30,10 +30,10 @@ You still review and confirm each step in your browser, because GitHub requires 
 
 ## When to set it up by hand
 
-Follow the manual steps in [Connect the Administration UI to GitHub](/content/administration-ui/connect-github/#step-2-create-the-github-app) instead if:
+Follow the manual steps in [Connect the Administration UI to GitHub](/administration-ui/connect-github/#step-2-create-the-github-app) instead if:
 
 - you can't run the CLI on a computer with a browser where you are signed in to GitHub
-- you want to keep an existing GitHub App, for example when you [move an existing authenticator into your site](/content/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site)
+- you want to keep an existing GitHub App, for example when you [move an existing authenticator into your site](/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site)
 - your `wrangler.jsonc` already runs a different Worker script
 
 ## Before you run it
@@ -41,7 +41,7 @@ Follow the manual steps in [Connect the Administration UI to GitHub](/content/ad
 Run the command from the root of your LightNet site project. Your project needs:
 
 - the `site` option in your Astro config set to your site's public URL
-- `backend.repo` set to your site's GitHub repository, as described in [Connect the Administration UI to GitHub](/content/administration-ui/connect-github/#step-1-connect-the-administration-ui-to-github). The app is created for the owner of this repository, either an organization or your personal account.
+- `backend.repo` set to your site's GitHub repository, as described in [Connect the Administration UI to GitHub](/administration-ui/connect-github/#step-1-connect-the-administration-ui-to-github). The app is created for the owner of this repository, either an organization or your personal account.
 - a `wrangler.jsonc` file that serves your site's static files, as described in the [hosting guide](/deploy/hosting/#set-up-cloudflare-workers)
 
 You also need administrative access to the GitHub organization that owns the repository, and access to your site's Worker in the Cloudflare dashboard.
