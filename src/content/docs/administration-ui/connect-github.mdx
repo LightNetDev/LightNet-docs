@@ -17,7 +17,8 @@ it to GitHub through a Cloudflare Worker.
 ## Before you begin
 
 - Have a LightNet site with the [Administration UI](/administration-ui/setup/) and a GitHub repository.
-- Use a GitHub account with permission to create and install a GitHub App for the repository owner. For an organization-owned repository, an organization owner can do both.
+- Keep your site's repository in a GitHub organization, as described in the [hosting guide](/deploy/hosting/). Content Administrators get access to the Administration UI through this organization.
+- Use a GitHub account that is an owner of the organization, so you can create and install the GitHub App.
 - Deploy your site to Cloudflare Workers and make sure you can manage the Worker in the Cloudflare dashboard. See the [hosting guide](/deploy/hosting/).
 - Set `site` in `astro.config.mjs` to the public URL editors use, such as https://my-library.org. If your site uses its `workers.dev` address, use that URL.
 
@@ -88,7 +89,7 @@ Add the client secret in Cloudflare after the Worker script deploys. Store it as
     | Enable Device Flow | Unchecked |
     | Webhook → Active | Unchecked |
     | Repository permissions → Contents | Read and write. Leave the other permissions at their defaults. |
-    | Where can this GitHub App be installed? | Only on this account |
+    | Where can this GitHub App be installed? | Only on this account. This makes the app private: only members of the organization can sign in to the Administration UI, and outside collaborators can't. Add Content Administrators to the organization, as described in [Give Content Administrators access](#give-content-administrators-access). |
 
 3. Select **Create GitHub App**. Copy the **Client ID** from the app's settings.
 4. Under **Client secrets**, select **Generate a new client secret**. Copy it while it's visible and keep it secure until you add it to Cloudflare.
@@ -142,9 +143,22 @@ See [GitHub's guide to registering a GitHub App](https://docs.github.com/en/apps
 For sign-in through your site's Worker, use the public URL in `site`. That's where GitHub sends editors after authorization. When you move to a new domain, follow [Switch to your own domain](/deploy/custom-domain/) to keep using the same GitHub App.
 </Aside>
 
-### Give other editors access
+### Give Content Administrators access
 
-Give each editor write access to the site's GitHub repository, either as a collaborator or through an organization team. Editors sign in with their own GitHub accounts and authorize the app the first time.
+Give Content Administrators access through your site's GitHub organization:
+
+<Steps>
+1. Invite each Content Administrator to the organization as a member.
+2. Give them write access to the site's repository. A team, such as `content-administrators`, with write access to the repository makes this easier to manage.
+</Steps>
+
+Content Administrators sign in with their own GitHub accounts and authorize the app the first time.
+
+Members also get the organization's base repository permission. Set it under the organization's **Settings → Member privileges** so that it doesn't grant access to repositories they shouldn't see.
+
+<Aside type="caution">
+Don't add Content Administrators as outside collaborators. The GitHub App is private, and GitHub lets only members of the organization that owns a private app authorize it. Outside collaborators see a GitHub 404 page during sign-in, even with write access to the repository. Keep the app private and invite them to the organization instead.
+</Aside>
 
 ## Move an existing authenticator into your site
 
@@ -165,6 +179,7 @@ Follow this procedure if your site is deployed to Cloudflare Workers and current
 | What you see | What to check |
 | --- | --- |
 | “You don't have access to the repository” | Open the GitHub App's **Install App** settings and confirm that the app is installed on your site's repository. Also check that the GitHub account you're signing in with has write access. |
+| The sign-in window shows a GitHub 404 page | Check that the person signing in is a member of the organization that owns the GitHub App, not an outside collaborator. See [Give content administrators access](#give-content-administrators-access). |
 | “Your domain is not allowed to use the authenticator” | Open the Administration UI on the public URL in `site`. |
 | The sign-in window opens your old URL or shows “Your Git backend is not supported by the authenticator” | Check the GitHub App's first callback URL. See [Switch to your own domain](/deploy/custom-domain/). |
 | “Variables cannot be added to a Worker that only has static assets” | Wait for the deployment that includes `main` in `wrangler.jsonc` to succeed, then add the secret again. |

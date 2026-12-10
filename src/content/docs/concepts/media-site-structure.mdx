@@ -3,6 +3,9 @@ title: Media library structure
 description: Understand the structure and configuration of a LightNet-powered media library
 ---
 
+import { Image } from "astro:assets"
+import searchPageMobile from "./images/searchpage-mobile.webp"
+
 This page explains the structure of a media library built with LightNet and the implementation
 details relevant to Site Administrators. It also explains key **LightNet terminology** used
 throughout the documentation.
@@ -49,7 +52,7 @@ overview of what Users see and how they navigate a LightNet Site.
 The [**homepage**](/build/pages/initialize-homepage) is a customizable landing page. A Site
 Administrator can configure it to display selected media items in [**gallery views**](/build/pages/media-gallery-section).
 
-![SkateNet homepage](./images/homepage.webp)
+![SkateNet example homepage: a header bar with the logo, site name, and search, language, and menu icons; a full-width hero image with the site title, a tagline, and a search input; and a "Search by category" carousel below](./images/homepage.webp)
 
 ## Search page
 
@@ -57,9 +60,25 @@ The Search Page is accessible from the [**Header Bar**](#header-bar) by clicking
 **search magnifier icon**. It supports:
 
 - Text searches for media items
-- Filtering by [**Content Language**](/content/media-items#language), [**Media Type**](/content/media-types), or [**Categories**](/content/categories)
+- Filtering by:
+  - [**Content Language**](/content/media-items#language), when the media library contains media in more than one content language
+  - [**Media Type**](/content/media-types), when the media library uses more than one media type
+  - [**Categories**](/content/categories), when the site has at least one category
 
-![Search Page](./images/searchpage.webp)
+On wide screens, available filters appear in a sidebar next to the results.
+
+![Search page on a wide screen: a Filters sidebar with a Clear all link, a search input, and Language, Type, and Category options, with English and Book selected and options without matching results grayed out; next to it, a results count of 6 above a list of books. Each result shows a cover image, media type icon, title, author, categories, and a shortened description](./images/searchpage.webp)
+
+On narrow screens, when filters are available, a "Filters" button opens them. If no filters apply to the site, LightNet does not show the button. Active filters appear as labels above the results. For example, selected filters might appear as `English ×` and `Book ×`. Each label can be removed individually.
+
+<Image
+  src={searchPageMobile}
+  alt="Search page on a narrow screen: a search input with a Filters button next to it, the active filters English and Book shown as labels with a remove icon, and a results count of 6 above a list of books"
+  width={360}
+  densities={[1, 2]}
+/>
+
+Filter options that would return no results with the other selected filters are disabled.
 
 ## Media item details page
 
@@ -69,7 +88,7 @@ The layout of the Media Item Details Page is determined by its Media Type. The s
 controls how the cover image, Content, and metadata are displayed.
 See [Media items](/content/media-items) for the complete list of Media Item properties.
 
-![Media Item](./images/mediaitem.webp)
+![Media item details page for the book "Ollie with Integrity": the cover image, title, author, a Share link, a Read button, and the description below](./images/mediaitem.webp)
 
 ## Header bar
 
@@ -81,7 +100,7 @@ The [**Header Bar**](/build/configuration/initialize-configuration) appears at t
 - **Language Selection** menu
 - **Main Menu** icon
 
-![Header Bar](./images/headerbar.webp)
+![Header bar with the logo and site name on the left and search, language, and main menu icons on the right](./images/headerbar.webp)
 
 ### Language selection
 
@@ -92,7 +111,7 @@ descriptions, and other metadata remain in the original **Content Language**.
 See [Internationalization fundamentals](/build/i18n/fundamentals) for how to configure Site
 Languages and translations.
 
-![Language Selection](./images/languageselect.webp)
+![Open language selection menu listing Deutsch and English, with English in bold as the current language](./images/languageselect.webp)
 
 ### Main menu
 
@@ -103,14 +122,14 @@ The **Main Menu**, opened via the three-line "hamburger" icon, allows navigation
 See [Main Menu configuration](/build/configuration/set-main-menu) for instructions and the
 complete list of menu item properties.
 
-![Main Menu](./images/mainmenu.webp)
+![Open main menu listing Home, Search, About, and an external LightNet link](./images/mainmenu.webp)
 
 ## Footer
 
 The optional [**footer**](/build/pages/footer) appears on every page. A Site Administrator
 can configure footer text, links, and a “Powered by LightNet” credit.
 
-![Footer](./images/footer.webp)
+![Footer with a language selector showing English, the text "© 2026 Sk8 Ministries", an About link, and a "Powered by LightNet" credit on the right](./images/footer.webp)
 
 ## Static pages
 
@@ -129,4 +148,4 @@ An About Page might include:
 - Contact information or links to related resources
 - Copyright notices and legal disclaimers
 
-![Example About Page](./images/aboutpage.webp)
+![Example About page with a heading, two paragraphs of text, and a large photo below](./images/aboutpage.webp)
