@@ -3,18 +3,20 @@ title: Add a SearchSection
 description: Learn how to add a searchable section with filters and results to your LightNet page.
 ---
 
-The `SearchSection` component lets you add a powerful search interface to your LightNet page. It includes search filters and displays matching results automatically.
+The `SearchSection` component lets you add a search interface to your LightNet page. It includes a search field, applicable filters, and matching results.
 
-![Search section with a text search input, Language, Type, and Category filter dropdowns, and a list of matching media items with cover image, title, author, content language, category, and shortened description](./images/search.webp)
+The example shows active filters as labels above the results. For details about filter availability and behavior, see the [Search page](/concepts/media-site-structure#search-page) which uses `SearchSection`.
+
+![Search section titled "Custom Search" with a search input, a Filters button, the active filters English and Book shown as labels with a remove icon, and a list of books. Each result shows a cover image, media type icon, title, author, categories, and a shortened description](./images/search.webp)
 
 Here’s a basic example of how to use the component:
 
-```astro
+```astro ins={5}
 ---
 import { Page, SearchSection } from "lightnet/components"
 ---
 <Page>
-  <SearchSection />
+  <SearchSection title="Custom Search" />
 </Page>
 ```
 
