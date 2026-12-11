@@ -29,7 +29,7 @@
 
 - Bold a term only where it is first introduced or defined for the reader. Do not bold in headings, navigation lists, or diagrams, and do not re-bold a term later.
 - Use backticks only for literal identifiers: types, properties, filenames, commands.
-- Use site-relative links, such as `/ministry/resources/glossary`.
+- Use site-relative links, such as `/ministry/resources/glossary`. Content meant to be copied outside the site, such as `src/assets/checklist.md`, uses absolute `https://docs.lightnet.community` links so they keep working when pasted elsewhere.
 
 ## Glossary page
 
