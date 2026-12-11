@@ -1,0 +1,107 @@
+---
+title: Set up the Administration UI
+description: Learn how to add an Administration UI to your site.
+---
+
+import { Steps, Aside } from "@astrojs/starlight/components";
+
+LightNet stores site content in JSON files. That works well for Site Administrators, who are typically developers, but it can be less convenient for Content Administrators, who are not expected to edit JSON files directly.
+To make editing easier, LightNet includes an Administration UI.
+The Administration UI provides a browser-based content editor for creating, updating, and deleting content stored in JSON files under the site's content folders.
+Under the hood, it uses [Sveltia CMS](https://github.com/sveltia/sveltia-cms).
+
+<Aside title="Experimental" type="caution">
+The Administration UI is still experimental.
+It is safe to use in real projects, but it still lacks some quality-of-life improvements, such as more comprehensive validation for invalid content changes.
+</Aside>
+
+## Add the Administration UI to your project
+
+Follow these steps to add the Administration UI to your LightNet project:
+
+<Aside>
+Your template may already include the Administration UI. For example, the [example-template](https://github.com/LightNetDev/example-template) ships with it preinstalled.
+You can still follow this guide from the beginning if you want to verify the setup.
+</Aside>
+
+<Steps>
+1. **Install the integration**: From your project folder, check whether the LightNet Administration UI integration (`@lightnet/sveltia-admin`) is already installed:
+    ```bash
+    # Check whether the integration is already installed.
+    pnpm list @lightnet/sveltia-admin --depth 0
+
+    # If it is not listed, install the integration.
+    pnpm add @lightnet/sveltia-admin
+    ```
+1. **Add the minimum configuration**: Update `astro.config.mjs` to include both the LightNet integration and the Administration UI integration. Here is a minimal example:
+
+    ```js title="astro.config.mjs" ins={1,10}
+    import lightnetSveltiaAdmin from "@lightnet/sveltia-admin"
+    import { defineConfig } from "astro/config"
+    import lightnet from "lightnet"
+
+    export default defineConfig({
+      integrations: [
+        lightnet({
+            //...
+        }),
+        lightnetSveltiaAdmin({})
+      ]
+    });
+    ```
+</Steps>
+
+## Use the Administration UI
+
+The Administration UI can save changes either to your local file system or to a Git host such as GitHub.
+
+### Use a local repository
+
+Use this workflow when developing locally on your own computer.
+
+<Steps>
+1. **Start the development server**: Run this command from your project folder:
+    ```bash
+    pnpm dev
+    ```
+    This starts the LightNet development server.
+2. **Open the Administration UI**: In Chrome or another Chromium-based browser, go to [localhost:4321/admin](http://localhost:4321/admin), or replace `/admin` with your [configured Administration UI path](/administration-ui/reference/#path).
+3. **Choose the local workflow**: Click the "Work with Local Repository" button.
+4. **Grant folder access**: When your browser prompts you, select your project folder and allow access.
+</Steps>
+
+<Aside type="note">
+The local admin workflow requires the File System Access API, which is currently available only in Chrome and other Chromium-based browsers.
+Brave disables this API by default; you can enable it at `brave://flags/#file-system-access-api`.
+
+The online admin workflow works in all major browsers.
+</Aside>
+
+
+### Use a Git host
+
+The Administration UI also supports editing content online.
+It does this by connecting to a Git host such as GitHub.
+When used this way, content changes are written as Git commits through the Git host's web API.
+Authentication is handled by the Git host as well, so you can manage Content Administrator access through repository permissions.
+
+LightNet supports GitHub and GitLab as Git hosts.
+
+<Aside type="tip">
+We recommend [GitHub](/deploy/hosting/#set-up-github) for new LightNet projects.
+</Aside>
+
+Follow the [Connect the Administration UI to GitHub](/administration-ui/connect-github) steps to connect the Administration UI to a GitHub repository.
+
+## Remove the Administration UI
+
+To remove the Administration UI from your project:
+
+<Steps>
+1. **Remove the package**: From your project folder, run:
+    ```bash
+    pnpm remove @lightnet/sveltia-admin
+    ```
+2. **Remove the integration**: Delete the `lightnetSveltiaAdmin` import and integration from `astro.config.mjs`.
+</Steps>
+

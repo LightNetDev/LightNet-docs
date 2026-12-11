@@ -7,7 +7,7 @@ import { Aside, Steps } from '@astrojs/starlight/components';
 
 ## Hosting your media library
 
-Before you begin, you need a local LightNet site. If you have not created one yet, start with the [Getting started guide](https://docs.lightnet.community/start-here/getting-started/).
+Before you begin, you need a local LightNet site. If you have not created one yet, start with the [Getting started guide](/start-here/getting-started/).
 More experienced users may prefer to start with the [minimal-template](https://github.com/LightNetDev/minimal-template).
 
 We recommend hosting LightNet sites with GitHub and Cloudflare Workers. This is the standard setup for new LightNet sites.
@@ -22,7 +22,7 @@ pnpm build
 
 This creates a `dist` folder containing the generated static site files. Cloudflare Workers can run the same build and serve the resulting folder directly from Cloudflare's global network.
 
-Use GitHub as the main home for your LightNet site. It stores your source files, receives content changes from the Administration UI, and triggers Cloudflare Workers deployments whenever you push new commits.
+Use GitHub as the main home for your LightNet site. It stores your source files, receives content changes from the [Administration UI](/administration-ui/setup/), and triggers Cloudflare Workers deployments whenever you push new commits.
 
 GitHub and Cloudflare Workers both offer free-tier starting points for static sites.
 

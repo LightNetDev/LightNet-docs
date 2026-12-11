@@ -1,0 +1,15 @@
+---
+title: Change the Administration UI domain
+description: Update Administration UI sign-in after moving a LightNet site to a custom domain.
+---
+
+import { Steps } from "@astrojs/starlight/components";
+
+When you move your LightNet site from its `workers.dev` address to a [custom domain](/deploy/custom-domain/), update GitHub sign-in so Content Administrators can continue using the Administration UI.
+
+If your site uses a separate authenticator, [move authentication into your site's Worker](/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site) before deploying the domain change. After deployment, continue with the steps below.
+
+<Steps>
+1. After the new address is live, open the existing GitHub App under the owning account's **Settings → Developer settings → GitHub Apps**. Set its first **Callback URL** to the new site URL followed by `/_auth/callback`, for example `https://my-library.org/_auth/callback`, and save. Keep using the existing app and its credentials.
+2. Open the Administration UI at the new address, for example `https://my-library.org/admin`. Use your [configured Administration UI path](/administration-ui/reference/#path) if it is different from `/admin`. Sign in and check that the page opens at the new address. If sign-in opens the old address, check the GitHub App's first callback URL.
+</Steps>

@@ -190,15 +190,13 @@ export default defineConfig({
                   { slug: "content/media-types" },
                   { slug: "content/categories" },
                   { slug: "content/media-collections" },
-                  { slug: "content/administration-ui" },
-                  { slug: "content/setup-github-auth" },
                 ],
               },
               {
                 label: "Deploy",
                 items: [
                   { slug: "deploy/hosting" },
-                  { slug: "deploy/custom-domain" },
+                  { label: "Set up a custom domain", slug: "deploy/custom-domain" },
                   { slug: "deploy/search-engines" },
                   { slug: "deploy/file-storage" },
                   { slug: "deploy/analytics" },
@@ -212,6 +210,27 @@ export default defineConfig({
                   {
                     label: "Major upgrade guides",
                     items: [{ slug: "run/upgrade-to/v4", label: "v4.0" }],
+                  },
+                ],
+              },
+              {
+                label: "Administration UI",
+                items: [
+                  {
+                    label: "Set up",
+                    slug: "administration-ui/setup",
+                  },
+                  {
+                    label: "Connect to GitHub",
+                    slug: "administration-ui/connect-github",
+                  },
+                  {
+                    label: "Change the domain",
+                    slug: "administration-ui/change-domain",
+                  },
+                  {
+                    label: "Configuration reference",
+                    slug: "administration-ui/reference",
                   },
                 ],
               },
@@ -277,7 +296,7 @@ Key pages by task:
 - Build pages: [Pages fundamentals](https://docs.lightnet.community/build/pages/fundamentals/), [Customize homepage](https://docs.lightnet.community/build/pages/initialize-homepage/), [Query media items](https://docs.lightnet.community/build/pages/query-media-items/), [Custom components](https://docs.lightnet.community/build/pages/custom-components/), [Internal links](https://docs.lightnet.community/build/pages/create-internal-links/)
 - Page components: [Section](https://docs.lightnet.community/build/pages/section/), [HeroSection](https://docs.lightnet.community/build/pages/hero-section/), [MediaGallerySection](https://docs.lightnet.community/build/pages/media-gallery-section/), [CategoriesSection](https://docs.lightnet.community/build/pages/categories-section/), [SearchSection](https://docs.lightnet.community/build/pages/search-section/), [HighlightSection](https://docs.lightnet.community/build/pages/highlight-section/), [VideoPlayer](https://docs.lightnet.community/build/pages/video-player/), [MediaList](https://docs.lightnet.community/build/pages/media-list/), [SearchInput](https://docs.lightnet.community/build/pages/search-input/), [Footer](https://docs.lightnet.community/build/pages/footer/)
 - Manage content: [Content fundamentals](https://docs.lightnet.community/content/fundamentals/), [Media items](https://docs.lightnet.community/content/media-items/), [Media types](https://docs.lightnet.community/content/media-types/), [Categories](https://docs.lightnet.community/content/categories/), [Media collections](https://docs.lightnet.community/content/media-collections/)
-- Administration UI: [Add the Administration UI](https://docs.lightnet.community/content/administration-ui/), [Set up GitHub authentication](https://docs.lightnet.community/content/setup-github-auth/)
+- Administration UI: [Set up the Administration UI](https://docs.lightnet.community/administration-ui/setup/), [Connect the Administration UI to GitHub](https://docs.lightnet.community/administration-ui/connect-github/), [Configuration reference](https://docs.lightnet.community/administration-ui/reference/)
 - Deploy: [Hosting](https://docs.lightnet.community/deploy/hosting/), [Custom domain](https://docs.lightnet.community/deploy/custom-domain/), [Search engines](https://docs.lightnet.community/deploy/search-engines/), [Large file storage (R2)](https://docs.lightnet.community/deploy/file-storage/), [Analytics](https://docs.lightnet.community/deploy/analytics/)
 - Run and maintain: [Update your site](https://docs.lightnet.community/run/update/), [Monitor availability](https://docs.lightnet.community/run/monitor/), [Upgrade to v4](https://docs.lightnet.community/run/upgrade-to/v4/)
 - CLI: [Overview](https://docs.lightnet.community/cli/overview/), [check-files](https://docs.lightnet.community/cli/check-files/), [check-links](https://docs.lightnet.community/cli/check-links/), [check-translations](https://docs.lightnet.community/cli/check-translations/), [r2](https://docs.lightnet.community/cli/r2/), [setup-github-auth](https://docs.lightnet.community/cli/setup-github-auth/)
@@ -334,7 +353,7 @@ For a whole task area, fetch the matching documentation set below instead of ind
             {
               label: "Content",
               description:
-                "Content collections (media items, media types, categories, media collections), the Administration UI, and GitHub authentication.",
+                "Content collections: media items, media types, categories, and media collections.",
               paths: ["content/**"],
             },
             {
@@ -348,6 +367,12 @@ For a whole task area, fetch the matching documentation set below instead of ind
               description:
                 "Updates, availability monitoring, and major upgrade guides.",
               paths: ["run/**"],
+            },
+            {
+              label: "Administration UI",
+              description:
+                "Set up, connect, and configure the Administration UI and GitHub authentication.",
+              paths: ["administration-ui/**"],
             },
             {
               label: "LightNet CLI",

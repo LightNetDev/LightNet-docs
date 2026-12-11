@@ -1,5 +1,5 @@
 ---
-title: Set up GitHub authentication
+title: Connect the Administration UI to GitHub
 description: Set up GitHub sign-in for editors who use the Administration UI.
 ---
 
@@ -9,13 +9,18 @@ This guide shows you how to set up a GitHub App and configure a Cloudflare Worke
 
 Your site's Worker handles sign-in at `/_auth`. If you already use a separate authenticator, follow [Move an existing authenticator into your site](#move-an-existing-authenticator-into-your-site).
 
+<Aside title="Experimental" type="caution">
+The Administration UI is still experimental. This guide explains how to connect
+it to GitHub through a Cloudflare Worker.
+</Aside>
+
 ## Before you begin
 
-- Have a LightNet site with the [Administration UI](/content/administration-ui/) and a GitHub repository.
+- Have a LightNet site with the [Administration UI](/administration-ui/setup/) and a GitHub repository.
 - Keep your site's repository in a GitHub organization, as described in the [hosting guide](/deploy/hosting/). Content Administrators get access to the Administration UI through this organization.
 - Use a GitHub account that is an owner of the organization, so you can create and install the GitHub App.
 - Deploy your site to Cloudflare Workers and make sure you can manage the Worker in the Cloudflare dashboard. See the [hosting guide](/deploy/hosting/).
-- Set `site` in `astro.config.mjs` to the public URL editors use, such as https://my-library.org. If your site uses its `workers.dev` address, use that URL.
+- Set `site` in `astro.config.mjs` to the public URL editors use, such as `https://my-library.org`. If your site uses its `workers.dev` address, use that URL.
 
 From the root of your site project, run `pnpm update` to update your installed dependencies, including `@lightnet/sveltia-admin`.
 
@@ -78,7 +83,7 @@ Add the client secret in Cloudflare after the Worker script deploys. Store it as
     | --- | --- |
     | GitHub App name | A name that's unique on GitHub, such as My Library Authentication. Editors see it during authorization. |
     | Homepage URL | https://lightnet.community |
-    | Callback URL | Your site's public URL with `/_auth/callback` appended, for example https://my-library.org/_auth/callback. |
+    | Callback URL | Your site's public URL with `/_auth/callback` appended, for example `https://my-library.org/_auth/callback`. |
     | Expire user authorization tokens | Checked |
     | Request user authorization (OAuth) during installation | Unchecked |
     | Enable Device Flow | Unchecked |
@@ -129,13 +134,13 @@ See [GitHub's guide to registering a GitHub App](https://docs.github.com/en/apps
 ## Step 3. Sign in
 
 <Steps>
-1. Open the Administration UI on your site's public URL, for example https://my-library.org/admin. If you configured a custom Administration UI path, use that path.
+1. Open the Administration UI on your site's public URL, for example `https://my-library.org/admin`. If you configured a custom Administration UI path, use that path.
 2. Choose the GitHub sign-in option. Use a GitHub account with write access to the repository and authorize the app when prompted.
 3. Open a collection and check that its entries load. If sign-in fails, see [Troubleshooting](#troubleshooting).
 </Steps>
 
 <Aside>
-For sign-in through your site's Worker, use the public URL in `site`. That's where GitHub sends editors after authorization. When you move to a new domain, follow [Switch to your own domain](/deploy/custom-domain/) to keep using the same GitHub App.
+For sign-in through your site's Worker, use the public URL in `site`. That's where GitHub sends editors after authorization. When you move to a new domain, follow [Set up a custom domain](/deploy/custom-domain/) to keep using the same GitHub App.
 </Aside>
 
 ### Give Content Administrators access
@@ -164,7 +169,7 @@ Follow this procedure if your site is deployed to Cloudflare Workers and current
 
     The CLI creates a new GitHub App. To reuse a GitHub App dedicated to this site, take the **Client ID** from the existing app and start at the Worker package installation in the **Manually** tab. Use the app's existing secret if you have it, or generate a new one in GitHub.
 
-2. Remove `baseUrl` from `backend`. Commit, push, and wait for Cloudflare to deploy the change. If you reused the GitHub App, update its first **Callback URL** to the site's new callback, for example https://my-library.org/_auth/callback. Sign-in may be interrupted between the deployment and the callback change.
+2. Remove `baseUrl` from `backend`. Commit, push, and wait for Cloudflare to deploy the change. If you reused the GitHub App, update its first **Callback URL** to the site's new callback, for example `https://my-library.org/_auth/callback`. Sign-in may be interrupted between the deployment and the callback change.
 3. Follow [step 3](#step-3-sign-in) in a private browser window to test a fresh sign-in. If you created a new app, editors authorize it on their next sign-in.
 4. Once the test succeeds, delete the old Worker and archive its repository if they serve only this site. If you created a new app and the old app serves only this site, remove the old app from **Developer settings**.
 </Steps>
@@ -176,8 +181,16 @@ Follow this procedure if your site is deployed to Cloudflare Workers and current
 | “You don't have access to the repository” | Open the GitHub App's **Install App** settings and confirm that the app is installed on your site's repository. Also check that the GitHub account you're signing in with has write access. |
 | The sign-in window shows a GitHub 404 page | Check that the person signing in is a member of the organization that owns the GitHub App, not an outside collaborator. See [Give content administrators access](#give-content-administrators-access). |
 | “Your domain is not allowed to use the authenticator” | Open the Administration UI on the public URL in `site`. |
-| The sign-in window opens your old URL or shows “Your Git backend is not supported by the authenticator” | Check the GitHub App's first callback URL. See [Switch to your own domain](/deploy/custom-domain/). |
+| The sign-in window opens your old URL or shows “Your Git backend is not supported by the authenticator” | Check the GitHub App's first callback URL. See [Set up a custom domain](/deploy/custom-domain/). |
 | “Variables cannot be added to a Worker that only has static assets” | Wait for the deployment that includes `main` in `wrangler.jsonc` to succeed, then add the secret again. |
 | “GitHub client ID or secret is not configured” | Check `GITHUB_CLIENT_ID` in the authenticator's deployed `wrangler.jsonc` and `GITHUB_CLIENT_SECRET` in that Worker's settings. |
 | The sign-in window shows your site's 404 page | Check that `package.json` includes `@lightnet/sveltia-github-auth` and that the deployed `wrangler.jsonc` has the `main` and `run_worker_first` settings from step 2. |
 | Editors have to sign in again every eight hours | Check the authenticator's version of `@lightnet/sveltia-github-auth`. Versions before 1.2.0 can't refresh expiring access tokens. |
+
+## GitHub authentication roadmap
+
+<Aside>
+GitHub currently requires a server-side authentication step, so LightNet uses your site's Cloudflare Worker for sign-in.
+If GitHub adds client-only authentication, the LightNet GitHub authentication setup may change.
+Track [GitHub roadmap issue #1153](https://github.com/github/roadmap/issues/1153).
+</Aside>

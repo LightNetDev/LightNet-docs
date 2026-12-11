@@ -11,16 +11,16 @@ The `setup-github-auth` command is part of the [LightNet CLI](/cli/overview).
 pnpm lightnet setup-github-auth
 ```
 
-Use this command to set up GitHub sign-in for the [Administration UI](/content/administration-ui/). It creates a GitHub App for your site and configures your site's Cloudflare Worker to handle sign-in under `/_auth`.
-The [Set up GitHub authentication](/content/setup-github-auth/) guide explains the whole setup, including the steps before and after this command.
+Use this command to set up GitHub sign-in for the [Administration UI](/administration-ui/setup/). It creates a GitHub App for your site and configures your site's Cloudflare Worker to handle sign-in under `/_auth`.
+The [Connect the Administration UI to GitHub](/administration-ui/connect-github/) guide explains the whole setup, including the steps before and after this command.
 
 ## Why use the CLI
 
-Setting up sign-in by hand means filling in about ten settings on GitHub's form, copying the client ID and secret between GitHub, your project, and Cloudflare, and doing it all in the right order. A single mistake, such as a wrong callback URL or a missing permission, only shows up later when an editor can't sign in.
+Setting up sign-in by hand means filling in about ten settings on GitHub's form, copying the client ID and secret between GitHub, your project, and Cloudflare, and doing it all in the right order. A single mistake, such as a wrong callback URL or a missing permission, only shows up later when a Content Administrator can't sign in.
 
 The command takes care of these details:
 
-- **Correct GitHub App settings.** It builds the callback URL from your `site` option and fills in GitHub's form with the settings LightNet needs. The app gets only read and write access to repository contents, and can be installed only on your site's organization. The app is private, so only organization members can sign in. Give Content Administrators access through the organization, as described in [Give Content Administrators access](/content/setup-github-auth/#give-content-administrators-access).
+- **Correct GitHub App settings.** It builds the callback URL from your `site` option and fills in GitHub's form with the settings LightNet needs. The app gets only read and write access to repository contents, and can be installed only on your site's organization. The app is private, so only organization members can sign in. Give Content Administrators access through the organization, as described in [Give Content Administrators access](/administration-ui/connect-github/#give-content-administrators-access).
 - **No copying of the client ID.** GitHub hands the client ID directly to the CLI, which writes it to `wrangler.jsonc`.
 - **Safe changes to `wrangler.jsonc`.** It adds the settings for the sign-in Worker, keeps your comments, and doesn't add settings twice. If your Worker already runs a different script, it warns you instead of overwriting it.
 - **Missing package added.** It adds `@lightnet/sveltia-github-auth` to your site if it isn't installed yet.
@@ -30,10 +30,10 @@ You still review and confirm each step in your browser, because GitHub requires 
 
 ## When to set it up by hand
 
-Follow the manual steps in [Set up GitHub authentication](/content/setup-github-auth/#step-2-create-the-github-app) instead if:
+Follow the manual steps in [Connect the Administration UI to GitHub](/administration-ui/connect-github/#step-2-create-the-github-app) instead if:
 
 - you can't run the CLI on a computer with a browser where you are signed in to GitHub
-- you want to keep an existing GitHub App, for example when you [move an existing authenticator into your site](/content/setup-github-auth/#move-an-existing-authenticator-into-your-site)
+- you want to keep an existing GitHub App, for example when you [move an existing authenticator into your site](/administration-ui/connect-github/#move-an-existing-authenticator-into-your-site)
 - your `wrangler.jsonc` already runs a different Worker script
 
 ## Before you run it
@@ -41,7 +41,7 @@ Follow the manual steps in [Set up GitHub authentication](/content/setup-github-
 Run the command from the root of your LightNet site project. Your project needs:
 
 - the `site` option in your Astro config set to your site's public URL
-- `backend.repo` set to your site's GitHub repository, as described in [Connect the Administration UI to GitHub](/content/setup-github-auth/#step-1-connect-the-administration-ui-to-github). The app is created for the owner of this repository, which should be your site's GitHub organization.
+- `backend.repo` set to your site's GitHub repository, as described in [Connect the Administration UI to GitHub](/administration-ui/connect-github/#step-1-connect-the-administration-ui-to-github). The app is created for the owner of this repository, which should be your site's GitHub organization.
 - a `wrangler.jsonc` file that serves your site's static files, as described in the [hosting guide](/deploy/hosting/#set-up-cloudflare-workers)
 
 You also need administrative access to the GitHub organization that owns the repository, and access to your site's Worker in the Cloudflare dashboard.

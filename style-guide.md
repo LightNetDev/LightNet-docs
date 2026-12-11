@@ -19,6 +19,9 @@
 ## Terminology and capitalization
 
 - Lowercase ordinary domain concepts, even when they have a [Glossary](/ministry/resources/glossary) entry: `ministry`, `content`, `media item`, `media library`, `media type`, `media collection`, `site language`, `content language`.
+- In Developer Documentation, capitalize role names: `Site Administrator`, `Content Administrator`.
+- In Ministry Documentation, lowercase role names in ordinary prose: `site administrator`, `content administrator`.
+- In the Glossary, capitalize role names in headings and defined terms: `Site Administrator`, `Content Administrator`.
 - Capitalize proper names, product names, and official component names: `LightNet`, `MediaWorks`, `Administration UI`.
 - Use `terminal` consistently for a command-line interface.
 
