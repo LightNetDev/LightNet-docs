@@ -23,6 +23,18 @@ ministry representative or someone who already manages GitHub for the ministry.
 This keeps the ministry in control of its LightNet site if the site administrator
 changes. The site administrator handles the technical setup after you invite them.
 
+<Aside type="caution" title="Keep at least two owners">
+
+Always have at least two people with the **Owner** role in your GitHub
+organization.
+
+If the only owner leaves or loses access to their account, your ministry could
+lose control of the GitHub organization that holds your LightNet site's code
+and content information. You could be unable to decide who has access or give
+someone else the access they need to maintain your site.
+
+</Aside>
+
 If your ministry already has a GitHub organization, ask one of its owners whether
 you can use it for your LightNet site. If they agree, ask them to follow
 [Invite your site administrator](#invite-your-site-administrator) below.
@@ -99,7 +111,7 @@ Have these details ready:
 
 </Steps>
 
-## Invite your site administrator
+### Invite your site administrator
 
 An owner can manage the organization's settings and decide who has access.
 You will give your site administrator the Owner role so they can complete the
@@ -140,8 +152,57 @@ account) ready so you can invite the right person.
 
 </Steps>
 
-## When you are finished
+### When you are finished
 
-On the **People** tab, confirm that someone who manages GitHub on behalf of
-your ministry has the **Owner** role. Then let your site administrator know
-they can begin setting up your LightNet site.
+On the **People** tab, confirm that at least two people have the **Owner** role.
+
+At least one owner should manage GitHub on behalf of your ministry. Ask that
+person to sign in with their own GitHub account and check that they can manage
+who has access to the organization.
+
+Then let your site administrator know they can begin setting up your LightNet
+site.
+
+## Remove GitHub access
+
+When someone stops being your site administrator, ask the person who manages
+GitHub for your ministry to remove their access.
+
+If the only owner leaves or loses access to their account, your ministry could
+lose control of the GitHub organization that holds your LightNet site's code
+and content information. You could be unable to decide who has access or give
+someone else the access they need to maintain your site.
+
+Before removing the former site administrator, make sure at least two other
+people have the **Owner** role so that at least two owners will remain after
+the removal. At least one of them should manage GitHub for your ministry and
+be able to open the organization's settings.
+
+If the former site administrator is the only owner, ask them to give the
+**Owner** role to two people your ministry chooses. One of the new owners can
+then follow the steps below.
+
+<Steps>
+
+1. Open the People tab
+
+   On [GitHub](https://github.com/), click your profile picture in the top-right
+   corner and select **Organizations**. Choose your ministry's organization,
+   then open the **People** tab. For example, the People tab for `hope-media`
+   is at `https://github.com/orgs/hope-media/people`.
+
+1. Remove the former site administrator
+
+   On the **People** tab, select the former site administrator, choose
+   **Remove from organization**, and confirm.
+
+1. Check that access was removed
+
+   Return to the **People** tab and confirm that the former site administrator
+   no longer appears in the list. Check that at least two people still have
+   the **Owner** role.
+
+</Steps>
+
+For help, see
+[GitHub's instructions for removing a member](https://docs.github.com/en/organizations/managing-membership-in-your-organization/removing-a-member-from-your-organization#4-remove-the-user-manually).
