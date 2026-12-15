@@ -5,68 +5,117 @@ description: Create a Cloudflare account for your ministry and invite your site 
 
 import { Aside, Steps } from "@astrojs/starlight/components"
 
-Cloudflare is an online service that hosts your
-[LightNet site](/ministry/resources/glossary/#lightnet-site), making it available
-to visitors on the internet. You can also use it to buy a domain name for your
-site's web address.
+Cloudflare is an online service that hosts your LightNet site, making it
+available to visitors on the internet.
 
-In this guide, you will create an account for your ministry and invite your
-[site administrator](/ministry/resources/glossary/#site-administrator) to complete
-the technical setup. You do not need to know how to write code to follow these
-steps.
+In this guide, you'll create a Cloudflare account for your ministry or use one
+it already has. You'll make sure at least two people your ministry chooses have
+the **Cloudflare Super Administrator** role so they can manage who has access. Then
+you'll invite your [site administrator](/ministry/resources/glossary/#site-administrator)
+and give them the **Cloudflare Administrator** role so they can set up hosting for
+your LightNet site.
 
-## Before you begin
+You'll also learn how to hand over or remove access when someone leaves or
+changes roles.
 
-Choose a ministry representative to create the account and keep access to it.
-Have these details ready:
+Everyone, including your site administrator, uses their own sign-in to access the ministry's Cloudflare account.
 
-- An email address for the representative that your ministry can continue to
-  access.
-- The email address your site administrator uses to sign in to Cloudflare.
+## Plan your ministry's Cloudflare setup
 
-Each person uses their own sign-in. You will invite your site administrator to
-access the ministry's account so they can work on your LightNet site.
+<Aside type="caution" title="Keep at least two Super Administrators">
 
-If your ministry already has a Cloudflare account, agree with the person who
-manages it whether to use it for this project. If they agree, ask them to follow
-[Invite your site administrator](#invite-your-site-administrator) below.
+If one Super Administrator leaves or loses access to their sign-in, the other
+can still manage the account and invite a replacement.
+
+</Aside>
+
+If your ministry already has a Cloudflare account, ask one of its Super
+Administrators whether you can use it for your LightNet site. If they agree,
+check that at least two people your ministry chose already have Super
+Administrator access. If needed, follow
+[Add a second Super Administrator](#add-a-second-super-administrator).
+Then [invite your site administrator](#invite-your-site-administrator).
+
+Otherwise, follow the steps to [create your account](#create-your-account).
 
 ## Create your account
 
+Have an email address ready that you can access on behalf of your ministry.
+You'll use it to verify your Cloudflare sign-in.
+
 <Steps>
 
-1. Sign up for Cloudflare
+1. Create a Cloudflare account
 
-   Open [Cloudflare signup](https://dash.cloudflare.com/sign-up) and create a
-   free account using your email address and a password.
+   Open [Cloudflare signup](https://dash.cloudflare.com/sign-up).
+   Enter your email address and a password, then select **Create Account**.
 
-   You can also use Continue with GitHub to sign up with your
-   [GitHub account](/ministry/build/setup-github/). Cloudflare uses your GitHub
-   account's primary email address for this option.
+1. Verify your email address
 
-2. Verify your email address
+   Check your email and follow Cloudflare's verification link.
+   You need a verified email address to manage your Cloudflare account.
 
-   Check your inbox for an email from Cloudflare and follow its verification
-   link. You need a verified email address before you can invite your site
-   administrator.
+1. Optionally enable two-factor authentication
 
    <Aside type="note" title="Protect your account">
 
-   We strongly recommend enabling two-factor authentication (2FA) for extra
-   security. This adds a second check when you sign in, such as a code from an
-   app on your phone. Follow
-   [Cloudflare's guide to setting up two-factor authentication](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/).
+   We strongly recommend two-factor authentication (2FA). It adds a second
+   check when you sign in, such as a code from an app on your phone.
+
    </Aside>
+
+   Follow [Cloudflare's guide to setting up two-factor authentication](https://developers.cloudflare.com/fundamentals/user-profiles/2fa/)
+   for your Cloudflare sign-in.
+
+1. Optionally name the ministry's Cloudflare account
+
+   Cloudflare starts with a name based on your email address. Choose a name that
+   represents your ministry or LightNet site. For example, Hope Media might
+   choose `Hope Media`.
+
+   Follow [Cloudflare's instructions for changing your account name](https://developers.cloudflare.com/fundamentals/account/create-account/#account-name).
 
 </Steps>
 
-## Invite your site administrator
+### Add a second Super Administrator
 
-The Administrator role lets your site administrator configure hosting and change
-subscriptions. It does not let them manage account members or the billing
-profile. Keep the ministry representative's Super Administrator access so the
-ministry can continue to manage who has access. See
-[Cloudflare's explanation of account roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/).
+Invite a second Super Administrator chosen by your ministry. See
+[Cloudflare's guidance on adding a Super Administrator](https://developers.cloudflare.com/fundamentals/account/change-super-admin/).
+
+<Steps>
+
+1. Open the member list
+
+   Sign in to the [Cloudflare dashboard](https://dash.cloudflare.com/) and select
+   your ministry's account. Open **Manage Account**, then **Members**.
+
+1. Give the second person Super Administrator access
+
+   Select **Invite members**. Enter their Cloudflare email address under
+   **Add email addresses**. Under **Add permission policies**, choose the entire
+   account and select **Super Administrator - All Privileges**. Select
+   **Create policy**, then **Invite members**.
+
+   If the person is already a member, follow
+   [Cloudflare's steps to edit their permissions](https://developers.cloudflare.com/fundamentals/manage-members/manage/#edit-member-permissions)
+   and give them the same role.
+
+1. Confirm they can manage access
+
+   Ask the person to accept the invitation if you sent one, sign in with their
+   own account, and confirm that they can manage members on the **Members** page.
+
+</Steps>
+
+### Invite your site administrator
+
+As the ministry representative, use your Super Administrator access to invite
+your site administrator to the ministry's Cloudflare account. Give them the
+Administrator role so they can configure hosting and change subscriptions.
+See [Cloudflare's explanation of account roles](https://developers.cloudflare.com/fundamentals/manage-members/roles/#account-scoped-roles).
+
+Have the email address your site administrator uses to sign in to Cloudflare
+ready so you can invite the right person.
 
 <Steps>
 
@@ -78,19 +127,27 @@ ministry can continue to manage who has access. See
 
 2. Enter your site administrator's email address
 
+   If your site administrator is already on the **Members** page,
+   [edit their permissions](https://developers.cloudflare.com/fundamentals/manage-members/manage/#edit-member-permissions)
+   to give them the Administrator role for the entire account, as described
+   in step 3. Then go to [When you are finished](#when-you-are-finished).
+
    Select **Invite members**. Under **Add email addresses**, enter the email
    address your site administrator uses for Cloudflare.
 
 3. Choose their access and send the invitation
 
    Under **Add permission policies**, choose the entire account as the scope
-   (the area they can access) and select the Administrator role. Select
-   **Create policy**, then Invite members.
+   (the area they can access) and select the Administrator role. This gives
+   your site administrator access to any other sites in the same account.
+
+   Select **Create policy**, then **Invite members**.
 
 4. Confirm that the invitation was accepted
 
-   Ask your site administrator to accept Cloudflare's invitation email. Return
-   to Members and check that their status has changed from Pending to Active.
+   Ask your site administrator to open the invitation email from Cloudflare and
+   accept it. Return to **Members** and check that their invitation is no longer
+   marked Pending.
 
    If they cannot find the email, open the menu beside their pending invitation
    and select **Resend invite**. See
@@ -99,10 +156,71 @@ ministry can continue to manage who has access. See
 
 </Steps>
 
-## When you are finished
+### When you are finished
 
-Check that the ministry representative still has Super Administrator access and
-the site administrator has Administrator access. Let your site administrator
-know the account is ready so they can set up hosting and help connect your
-domain to your LightNet site. Agree on any purchases or paid subscriptions
-with them before proceeding.
+Confirm that at least two people your ministry chose can manage members as Super
+Administrators. Confirm that your site administrator has the Administrator role
+and has accepted the invitation if you sent one. Let your site administrator
+know the account is ready for them to begin the technical setup.
+
+## Manage access
+
+### Replace a Super Administrator
+
+Ask a remaining Super Administrator to make the change.
+
+<Steps>
+
+1. Invite the replacement
+
+   Give the person your ministry chose Super Administrator access using the steps
+   in [Add a second Super Administrator](#add-a-second-super-administrator).
+   Confirm that the replacement can manage members before changing the departing
+   person's access.
+
+1. Update the departing person's access
+
+   If they no longer need any access, open the three-dot menu on their row on the
+   **Members** page and select **Remove member**. Select **Remove member**
+   again to confirm.
+
+   If they're staying in another role,
+   [edit their permissions](https://developers.cloudflare.com/fundamentals/manage-members/manage/#edit-member-permissions)
+   to remove the Super Administrator role and keep the access they still need.
+
+1. Confirm that two Super Administrators remain
+
+   On **Members**, check that the departing person no longer has the Super
+   Administrator role and that at least two people your ministry chose still
+   have it.
+
+</Steps>
+
+### Remove or replace a site administrator
+
+When someone finishes their work as your site administrator, ask one of your
+ministry's Super Administrators to update their access. If they're also
+stepping down as a Super Administrator, follow
+[Replace a Super Administrator](#replace-a-super-administrator) first.
+
+<Steps>
+
+1. Update the former site administrator's access
+
+   In the [Cloudflare dashboard](https://dash.cloudflare.com/), select your
+   ministry's account and go to **Manage Account**, then **Members**.
+
+   If the person is still listed and no longer needs any access, open the
+   three-dot menu on their row and select **Remove member**. Select
+   **Remove member** again and confirm that they no longer appear on the list.
+
+   If they're staying in another role,
+   [edit their permissions](https://developers.cloudflare.com/fundamentals/manage-members/manage/#edit-member-permissions)
+   to remove the Administrator role and keep the access they still need.
+
+1. Invite their replacement when one is chosen
+
+   Follow [Invite your site administrator](#invite-your-site-administrator)
+   to give the replacement the Administrator role.
+
+</Steps>
