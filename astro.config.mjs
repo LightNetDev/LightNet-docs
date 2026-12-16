@@ -98,6 +98,7 @@ export default defineConfig({
                         slug: "ministry/concepts/site-navigation",
                       },
                       { slug: "ministry/concepts/languages" },
+                      { slug: "ministry/concepts/roles" },
                     ],
                   },
                 ],

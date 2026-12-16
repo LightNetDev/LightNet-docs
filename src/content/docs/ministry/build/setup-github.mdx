@@ -5,40 +5,51 @@ description: Create a GitHub organization for your ministry and invite your site
 
 import { Aside, Steps } from "@astrojs/starlight/components"
 
-GitHub is an online service that stores the code and content information for your
-[LightNet site](/ministry/resources/glossary/#lightnet-site). Content administrators
-also use their GitHub accounts to sign in to the
-[Administration UI](/ministry/resources/glossary/#administration-ui).
+GitHub is an online service that stores the code and [content information](/ministry/concepts/how-lightnet-works/#from-content-to-a-lightnet-site) for your
+LightNet site.
 
-In this guide, you will create a shared space for your ministry on GitHub and
-invite your [site administrator](/ministry/resources/glossary/#site-administrator)
-to complete the technical setup. You do not need to know how to write code to
-follow these steps.
+In this guide, you will create a shared space, called a GitHub organization,
+for your ministry and invite your site administrator
+to complete the technical setup.
 
-## Before you begin
+Everyone, including your site administrator, uses their own GitHub account to
+access the organization for your LightNet site. The organization has no separate
+sign-in.
 
-You will use two things on GitHub:
+## Plan your ministry's GitHub setup
 
-- A personal account is your own sign-in. Each person uses their own account,
-  including your site administrator.
-- An organization is a shared space for your ministry's site. You use your
-  personal account to create it and decide who else can access it. The
-  organization does not have a separate password.
+Make sure someone manages GitHub on behalf of your ministry. This can be the
+ministry representative or someone who already manages GitHub for the ministry.
+This keeps the ministry in control of its LightNet site if the site administrator
+changes. The site administrator handles the technical setup after you invite them.
 
-Choose a ministry representative to follow this guide and remain responsible for
-the organization. Have these details ready:
+<Aside type="caution" title="Keep at least two owners">
 
-- An email address you can access to verify your personal account.
-- A contact email address for the organization that your ministry can continue
-  to access.
-- Your site administrator's GitHub username (the name that identifies their
-  account), so you can invite the right person.
+Always have at least two people with the **Owner** role in your GitHub
+organization.
+
+If the only owner leaves or loses access to their account, your ministry could
+lose control of the GitHub organization that holds your LightNet site's code
+and content information. You could be unable to decide who has access or give
+someone else the access they need to maintain your site.
+
+</Aside>
 
 If your ministry already has a GitHub organization, ask one of its owners whether
-you can use it for this project. If they agree, ask them to follow
+you can use it for your LightNet site. If they agree, ask them to follow
 [Invite your site administrator](#invite-your-site-administrator) below.
 
+Otherwise, follow the steps to
+[create your account and organization](#create-your-account-and-organization).
+
 ## Create your account and organization
+
+Have these details ready:
+
+- An email address you can access to verify your personal account.
+- A contact email address for your ministry's GitHub organization.
+- A name for the GitHub organization, such as `hope-media`. If a ministry or
+  institution will own it, have that institution's name ready too.
 
 <Steps>
 
@@ -50,62 +61,82 @@ you can use it for this project. If they agree, ask them to follow
    prompts to choose a username and create your account. Check your email and
    complete GitHub's email verification.
 
+1. Optionally enable two-factor authentication
+
    <Aside type="note" title="Protect your account">
 
-   We strongly recommend enabling two-factor authentication (2FA) on your personal GitHub
-   account for extra security. This adds a second check when you sign in, such as
-   a code from an app on your phone, to help protect your account if someone learns
-   your password. Follow
-   [GitHub's guide to setting up two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication).
+   We strongly recommend two-factor authentication (2FA). It adds a second
+   check when you sign in, such as a code from an app on your phone.
 
    </Aside>
 
-2. Create the ministry's organization
+   Follow [GitHub's guide to setting up two-factor authentication](https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication)
+   for your personal GitHub account.
 
-   While signed in, open
+1. Create the GitHub organization
+
+   Sign in with your personal GitHub account, then open
    [Create a GitHub organization](https://github.com/account/organizations/new).
    Choose the GitHub Free plan. See
    [GitHub's plan information](https://docs.github.com/en/get-started/learning-about-github/githubs-plans)
    if you need to compare the options.
 
-   Enter a name that represents your ministry. For example, Hope Media might
-   choose “hope-media”. If the name is already taken, try a variation such as
-   “hope-media-ministry”. Enter the ministry's contact email address and follow
-   the remaining prompts.
+   Enter a name that represents your ministry or LightNet site. For example,
+   Hope Media might choose `hope-media`. If the name is already taken, try a
+   variation such as `hope-media-ministry`. Enter a contact email address.
+
+   Under **This organization belongs to**, choose who will own the GitHub
+   organization.
+
+   - Choose **A business or institution** if the organization will belong to
+     your ministry or another institution. Enter the name of the ministry or
+     institution that will own it. If you are unsure which name to enter or
+     whether you should create it on the ministry's behalf, check with your
+     ministry leadership before continuing.
+   - Choose **My personal account** if the organization will belong to you
+     as an individual.
+
+   Follow the remaining prompts to finish creating the organization.
 
    If GitHub offers to invite people during setup, skip that step. You will invite
    your site administrator in the next section.
 
-3. Save the organization link
+1. Save the organization link
 
-   Open your new organization's page and save its web address so you can find it
-   again. Share this link with your site administrator.
+   On [GitHub](https://github.com/), select your profile picture in the top-right
+   corner, then select **Organizations** and click your organization's name.
+   Copy the address from your browser's address bar. It will look like
+   `https://github.com/hope-media`. Save the link and send it to your site
+   administrator.
 
-   Your personal account is now an owner of the organization. Keep access to
-   this account so your ministry can continue to manage the organization.
+   Your personal account is now an owner of the organization.
 
 </Steps>
 
-## Invite your site administrator
+### Invite your site administrator
 
 An owner can manage the organization's settings and decide who has access.
 You will give your site administrator the Owner role so they can complete the
-technical setup. Keep the ministry representative as an owner too, so the
-ministry retains control. See
+technical setup. See
 [GitHub's explanation of organization roles](https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization).
+
+Have your site administrator's GitHub username (the name that identifies their
+account) ready so you can invite the right person.
 
 <Steps>
 
 1. Open your organization
 
-   In GitHub, click your profile picture at the top right, select
-   **Organizations**, then select your ministry's organization.
+   In [GitHub](https://github.com/), click your profile picture at the top
+   right, select **Organizations**, then select your ministry's organization.
 
 2. Send an invitation
 
-   Open the **People** tab and select **Invite member**. Search for your site
-   administrator's GitHub username. Check that you have the right account, then
-   select **Invite**.
+   Open the **People** tab. For example, the People tab for `hope-media` is at
+   `https://github.com/orgs/hope-media/people`.
+
+   Select **Invite member** and search for your site administrator's GitHub
+   username. Check that you have the right account, then select **Invite**.
 
    Under **Role in the organization**, choose Owner, then select
    **Send invitation**.
@@ -123,8 +154,57 @@ ministry retains control. See
 
 </Steps>
 
-## When you are finished
+### When you are finished
 
-Check that both the ministry representative and the site administrator appear
-as owners on the organization's People tab. Let your site administrator know
-that access is ready; they can now continue with the technical setup.
+On the **People** tab, confirm that at least two people have the **Owner** role.
+
+At least one owner should manage GitHub on behalf of your ministry. Ask that
+person to sign in with their own GitHub account and check that they can manage
+who has access to the organization.
+
+Then let your site administrator know they can begin setting up your LightNet
+site.
+
+## Remove GitHub access
+
+When someone stops being your site administrator, ask the person who manages
+GitHub for your ministry to remove their access.
+
+If the only owner leaves or loses access to their account, your ministry could
+lose control of the GitHub organization that holds your LightNet site's code
+and content information. You could be unable to decide who has access or give
+someone else the access they need to maintain your site.
+
+Before removing the former site administrator, make sure at least two other
+people have the **Owner** role so that at least two owners will remain after
+the removal. At least one of them should manage GitHub for your ministry and
+be able to open the organization's settings.
+
+If the former site administrator is the only owner, ask them to give the
+**Owner** role to two people your ministry chooses. One of the new owners can
+then follow the steps below.
+
+<Steps>
+
+1. Open the People tab
+
+   On [GitHub](https://github.com/), click your profile picture in the top-right
+   corner and select **Organizations**. Choose your ministry's organization,
+   then open the **People** tab. For example, the People tab for `hope-media`
+   is at `https://github.com/orgs/hope-media/people`.
+
+1. Remove the former site administrator
+
+   On the **People** tab, select the former site administrator, choose
+   **Remove from organization**, and confirm.
+
+1. Check that access was removed
+
+   Return to the **People** tab and confirm that the former site administrator
+   no longer appears in the list. Check that at least two people still have
+   the **Owner** role.
+
+</Steps>
+
+For help, see
+[GitHub's instructions for removing a member](https://docs.github.com/en/organizations/managing-membership-in-your-organization/removing-a-member-from-your-organization#4-remove-the-user-manually).
