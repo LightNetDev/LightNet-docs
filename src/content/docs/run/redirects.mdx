@@ -1,0 +1,78 @@
+---
+title: Manage redirects
+description: Keep published links working when you change a page or media item slug.
+---
+
+{/* cspell:ignore sheperd */}
+
+A published URL is a promise to your readers. Someone may have bookmarked it, shared it by email, printed it in a book, or embedded it in a QR code. A search engine may have indexed it. When you change the URL without a redirect, anyone who follows the old link encounters a broken promise. Maintaining redirects is part of publishing responsibly and preserving trust in a long-lived media site.
+
+## Rename a slug
+
+Make the slug change and add the redirect in the same deployment. As a Site Administrator, you make these changes in the site repository.
+
+Suppose a book's media item file was named `the-story-of-the-good-sheperd--en.json`. The resulting URL path, `/en/media/the-story-of-the-good-sheperd--en`, was live for several months before anyone noticed the typo. Renaming the file alone breaks that URL.
+
+1. Record the old and new full URLs before editing. For the book, record both addresses, including the scheme and hostname.
+
+   - Old URL `https://your-site.example/en/media/the-story-of-the-good-sheperd--en`
+   - New URL `https://your-site.example/en/media/the-story-of-the-good-shepherd--en`
+
+1. Rename the media item file with `git mv`. If you're changing a page slug, update the file or route that defines it.
+
+   ```bash
+   git mv \
+     src/content/media/the-story-of-the-good-sheperd--en.json \
+     src/content/media/the-story-of-the-good-shepherd--en.json
+   ```
+
+1. Update the `commonId`, image filename and its reference, or other metadata if your repository requires it. If you change a shared `commonId`, update it on the translated media items too so they stay linked.
+
+1. Search the repository for the old slug and update internal links to the new URL.
+
+   ```bash
+   git grep -n -F 'the-story-of-the-good-sheperd--en'
+   ```
+
+   Updating internal links takes care of the links you control. The redirect also serves readers who follow external links, bookmarks, search results, or URLs in printed books. Your repository changes cannot update those references automatically.
+
+1. Add a permanent redirect to `public/_redirects`. Each rule gives the old path, the destination, and the HTTP status. Use `301` for a permanent slug change.
+
+   ```text
+   /en/media/the-story-of-the-good-sheperd--en /en/media/the-story-of-the-good-shepherd--en 301
+   ```
+
+   Point each old URL directly to the final canonical URL. If older redirects point to the slug you're renaming, update them to go straight to the new URL. Check that no rule sends the new URL back to an old one. Preserve query strings that readers rely on and use the canonical trailing-slash form at the destination. If readers use both forms of the old URL, make sure both redirect as intended.
+
+1. Deploy the change and [test the redirect](#test-redirects).
+
+1. Keep the redirect in version control as part of the site's historical URL inventory. Record why it was added and where the old URL appeared, if known.
+
+See the [Cloudflare Workers documentation for `_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) for rule syntax, matching order, and dynamic redirects.
+
+## Test redirects
+
+Test every new redirect after deployment on a Cloudflare preview or production URL. Cloudflare applies the rules in `public/_redirects` to static asset requests. The Astro development server serves files from `public/` as-is, so use the deployed site to verify the rules. See the [Astro `publicDir` reference](https://docs.astro.build/en/reference/configuration-reference/#publicdir).
+
+Replace the example hostname with the hostname of the deployment you're testing.
+
+```bash
+curl -I "https://your-site.example/en/media/the-story-of-the-good-sheperd--en"
+curl -IL "https://your-site.example/en/media/the-story-of-the-good-sheperd--en"
+```
+
+`curl -I` shows the response headers for the initial request. Use it to inspect the HTTP status and `Location` header. `curl -IL` follows redirects and shows the headers at each hop through the final response.
+
+- Confirm that the old URL returns the intended initial status, usually `301`.
+- Confirm that the first `Location` header points directly to the new canonical URL.
+- Confirm that the final URL returns the expected successful response, usually `200`.
+- Repeat the request with a representative query string when parameters need to survive the redirect. Check that they reach the final URL with the expected values.
+- Request the old path with and without a trailing slash. Confirm that each variant behaves as intended.
+- Try representative values for dynamic redirects. Check that the first `Location` contains the expected substitutions.
+- Inspect the full chain for unexpected hops, loops, or `404` responses.
+
+## Review redirects periodically
+
+Keep a representative set of full source URLs and their expected statuses and destinations. Include URLs from printed books, QR codes, old domains, and legacy site versions, along with examples of dynamic mappings.
+
+Review a sample periodically. Check the first response separately, even when your link checker follows redirects. A final `200` confirms that a page responded successfully. The first status and `Location` tell you whether readers received the intended permanent redirect. Record the review date, the URLs sampled, the results, and any deferred checks.
