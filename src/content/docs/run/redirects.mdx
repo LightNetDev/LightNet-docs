@@ -20,8 +20,8 @@ The steps below demonstrate how to change a media item's URL and add a redirect 
 Suppose a book's media item file had a typo that was live for several months before anyone noticed:
  `the-good-sheperd.json`, where the filename spells `shepherd` as `sheperd`, dropping the second `h`. 
 
-   - Old URL `https://your-site.example/en/media/the-good-sheperd`
-   - New URL `https://your-site.example/en/media/the-good-shepherd`
+   - Old URL `https://your-site.example/en/media/the-good-sheperd/`
+   - New URL `https://your-site.example/en/media/the-good-shepherd/`
 
 As the Site Administrator, you want to correct the URL and deploy the redirect at the same time so the old URL keeps working.
 
@@ -90,18 +90,19 @@ As the Site Administrator, you want to correct the URL and deploy the redirect a
 
 1. Add a permanent redirect to `public/_redirects`. For a change on the same site, enter the old URL path, the new URL path, and the HTTP status. Use `301` for a permanent URL change.
 
+   If you rename the uploaded PDF, add a redirect from its old `/files/` URL to the new one.
+
+   Point each old URL directly to the final [canonical URL](/deploy/search-engines/#canonical-urls). LightNet uses a trailing slash in its canonical page URLs. If users use both forms of the old URL, send both to the same destination. If older redirects lead to the URL you're changing, update them to go straight to the new URL. Check that no rule sends the new URL back to an old one. Preserve query strings that users rely on.
+
    ```text
-   # Correct a typo in the book's media item filename
-   /en/media/the-good-sheperd /en/media/the-good-shepherd 301
+   # December 2026 Fix the sheperd typo
+   /en/media/the-good-sheperd/ /en/media/the-good-shepherd/ 301
+   /files/the-good-sheperd.pdf /files/the-good-shepherd.pdf 301
    ```
-
-   If you rename the uploaded PDF, add a redirect from its old `/files/` URL to the new one. For a PDF hosted elsewhere, use its external URL in the `content` array.
-
-   Point each old URL directly to the final canonical URL. If older redirects lead to the URL you're changing, update them to go straight to the new URL. Check that no rule sends the new URL back to an old one. Preserve query strings that users rely on and use the canonical trailing-slash form at the destination. If users use both forms of the old URL, make sure both redirect as intended.
 
 1. Deploy the change and [test the redirect](#test-redirects).
 
-1. Keep the redirect in version control as part of the site's historical URL inventory. Add a `#` comment above the rule in `public/_redirects` that records why you added it and, if known, where the old URL was published.
+1. Keep the redirect in version control as part of the site's historical URL inventory. Add a `#` comment above the rule in `public/_redirects`. Start with the month and year, then record why you added the rule and, if known, where the old URL was published.
 
 See the [Cloudflare Workers documentation for `_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) for rule syntax, matching order, and dynamic redirects.
 
@@ -112,8 +113,8 @@ Test every new redirect after deployment on a Cloudflare preview or production U
 Replace the example hostname with the hostname of the deployment you're testing.
 
 ```bash
-curl -I "https://your-site.example/en/media/the-good-sheperd"
-curl -IL "https://your-site.example/en/media/the-good-sheperd"
+curl -I "https://your-site.example/en/media/the-good-sheperd/"
+curl -IL "https://your-site.example/en/media/the-good-sheperd/"
 ```
 
 `curl -I` shows the response headers for the initial request. Use it to inspect the HTTP status and `Location` header. `curl -IL` follows redirects and shows the headers at each hop through the final response.
@@ -128,13 +129,23 @@ curl -IL "https://your-site.example/en/media/the-good-sheperd"
 
 ### Change a page URL
 
-For a page whose URL comes from a file in `src/pages`, rename the page file to change its URL. For example, if an About us page was published at `/en/about-use`, rename `src/pages/en/about-use.astro` to `src/pages/en/about-us.astro`. Then update internal links, [add the redirect](#create-redirects) from `/en/about-use` to `/en/about-us`, and [test it after deployment](#test-redirects). See [Pages fundamentals](/build/pages/fundamentals/#defining-routes-with-the-pages-folder).
+For a page whose URL comes from a file in `src/pages`, rename the page file to change its URL. For example, if an About us page was published at `/en/about-use/`, rename `src/pages/en/about-use.astro` to `src/pages/en/about-us.astro`. Then update internal links, [add the redirect](#create-redirects) from `/en/about-use/` to `/en/about-us/`, and [test it after deployment](#test-redirects). See [Pages fundamentals](/build/pages/fundamentals/#defining-routes-with-the-pages-folder).
 
 ## Review redirects periodically
 
-Periodically test a sample of the rules in `public/_redirects`. Use the comments in that file to identify URLs from printed books, QR codes, old domains, and earlier versions of the site. Include examples of dynamic redirects in the sample.
+Periodically test a sample of the rules in `public/_redirects`. Use `curl -I` to check the first status and `Location` header.
 
-Check the first response separately, even when your link checker follows redirects. A final `200` confirms that a page responded successfully. The first status and `Location` tell you whether users received the intended permanent redirect. Record the review date, the URLs sampled, the results, and any deferred checks.
+```text
+$ curl -I "https://your-site.example/en/media/the-good-sheperd/"
+HTTP/2 301
+location: https://your-site.example/en/media/the-good-shepherd/
+```
+
+### Test in a browser
+
+If your ministry already uses Cloudflare's web application firewall (WAF), for example through a paid Cloudflare plan, an automated check may receive a `403 Forbidden` response.
+
+If that happens, manually open the original URL in a browser. Confirm that you reach the expected URL and that the intended page or file opens.
 
 ## Move your site to a new domain
 
@@ -142,15 +153,15 @@ If your ministry changes its name, you may want to buy a new domain for your Lig
 
 1. Register the new domain and [set it up as the public address for your LightNet site](/deploy/custom-domain/). Verify that the site works at the new HTTPS address before redirecting traffic from the old one.
 1. Keep DNS and HTTPS active for the old web hostnames. Create one permanent redirect rule in the Cloudflare dashboard that matches the old site's hostnames and forwards requests to the new hostname, preserving the path and query string. See [Redirect one domain to another](https://developers.cloudflare.com/fundamentals/manage-domains/redirect-domain/).
-1. Keep the existing rules in the LightNet site's `public/_redirects`. If the path also changed, the first redirect switches domains and the second corrects the path.
+1. Keep the existing rules in the LightNet site's `public/_redirects`. The misspelled URL in this example goes through two redirects. The first switches domains, and the second corrects the path.
 
    ```text
-   $ curl -IL "https://old-site.example/en/media/the-good-sheperd"
+   $ curl -IL "https://old-site.example/en/media/the-good-sheperd/"
    HTTP/2 301
-   location: https://new-site.example/en/media/the-good-sheperd
+   location: https://new-site.example/en/media/the-good-sheperd/
 
    HTTP/2 301
-   location: https://new-site.example/en/media/the-good-shepherd
+   location: https://new-site.example/en/media/the-good-shepherd/
 
    HTTP/2 200
    ```

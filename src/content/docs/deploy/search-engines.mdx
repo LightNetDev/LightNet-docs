@@ -136,7 +136,7 @@ See also [Understand the limitations of a `robots.txt` file](https://developers.
 For most sites, leave `disallowSearchIndexing` unset or set it to `false` in your LightNet configuration in `astro.config.mjs` so people can find your content through search engines.
 When you run `pnpm build` with this setting, LightNet:
 
-- Allows indexing of generated HTML pages and adds canonical and sitemap links, unless a page [overrides the setting](#hide-an-individual-page).
+- Allows indexing of generated HTML pages and adds [canonical links](#canonical-urls) and sitemap links, unless a page [overrides the setting](#hide-an-individual-page).
 - Generates `robots.txt` with `Allow: /` and a `Sitemap:` line pointing to the sitemap index, unless you provide a [custom file](#use-a-custom-robotstxt).
 - Automatically configures sitemap generation to produce `sitemap-index.xml` and sitemap files, unless you have already configured `@astrojs/sitemap` separately.
 - Links translations of a media item, which are media items with the same [`commonId`](/content/media-items#commonid), so search engines can show people the version in their language.
@@ -151,6 +151,16 @@ For most sites, we recommend letting LightNet generate `robots.txt` instead of m
 For more background, see Google's [sitemap overview](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview) and [introduction to robots.txt](https://developers.google.com/search/docs/crawling-indexing/robots/intro).
 
 Sitemaps and crawling instructions help search engines find your content, but do not guarantee inclusion in search results or a particular ranking.
+
+### Canonical URLs
+
+A **canonical URL** is the preferred address for a page when the same content is available at more than one URL. LightNet includes a `rel="canonical"` link in the page's HTML to signal that preference to search engines. See Google's [guide to canonical URLs](https://developers.google.com/search/docs/crawling-indexing/canonicalization).
+
+By default, LightNet builds canonical URLs from the `site` setting in `astro.config.mjs` and uses a trailing slash. For example, the canonical URL of an About page is `https://your-site.example/en/about/`. For a media item details page, LightNet uses the URL in the default site language because changing the interface language still shows the same media item.
+
+<Aside type="tip">
+Use the full canonical URL, including the trailing slash, when you share a page by email, encode its URL in a QR code, or print it in a book or handout.
+</Aside>
 
 ### Use a custom `robots.txt`
 
