@@ -207,6 +207,7 @@ export default defineConfig({
                 label: "Run",
                 items: [
                   { slug: "run/update" },
+                  { slug: "run/redirects" },
                   { slug: "run/monitor" },
                   {
                     label: "Major upgrade guides",
@@ -299,7 +300,7 @@ Key pages by task:
 - Manage content: [Content fundamentals](https://docs.lightnet.community/content/fundamentals/), [Media items](https://docs.lightnet.community/content/media-items/), [Media types](https://docs.lightnet.community/content/media-types/), [Categories](https://docs.lightnet.community/content/categories/), [Media collections](https://docs.lightnet.community/content/media-collections/)
 - Administration UI: [Set up the Administration UI](https://docs.lightnet.community/administration-ui/setup/), [Connect the Administration UI to GitHub](https://docs.lightnet.community/administration-ui/connect-github/), [Configuration reference](https://docs.lightnet.community/administration-ui/reference/)
 - Deploy: [Hosting](https://docs.lightnet.community/deploy/hosting/), [Custom domain](https://docs.lightnet.community/deploy/custom-domain/), [Search engines](https://docs.lightnet.community/deploy/search-engines/), [Large file storage (R2)](https://docs.lightnet.community/deploy/file-storage/), [Analytics](https://docs.lightnet.community/deploy/analytics/)
-- Run and maintain: [Update your site](https://docs.lightnet.community/run/update/), [Monitor availability](https://docs.lightnet.community/run/monitor/), [Upgrade to v4](https://docs.lightnet.community/run/upgrade-to/v4/)
+- Run and maintain: [Update your site](https://docs.lightnet.community/run/update/), [Manage redirects](https://docs.lightnet.community/run/redirects/), [Monitor availability](https://docs.lightnet.community/run/monitor/), [Upgrade to v4](https://docs.lightnet.community/run/upgrade-to/v4/)
 - CLI: [Overview](https://docs.lightnet.community/cli/overview/), [check-files](https://docs.lightnet.community/cli/check-files/), [check-links](https://docs.lightnet.community/cli/check-links/), [check-translations](https://docs.lightnet.community/cli/check-translations/), [r2](https://docs.lightnet.community/cli/r2/), [setup-github-auth](https://docs.lightnet.community/cli/setup-github-auth/)
 - Troubleshooting and terms: [Error reference](https://docs.lightnet.community/resources/error-reference/), [Versions](https://docs.lightnet.community/resources/versions/), [Glossary](https://docs.lightnet.community/ministry/resources/glossary/)
 
@@ -366,7 +367,7 @@ For a whole task area, fetch the matching documentation set below instead of ind
             {
               label: "Run",
               description:
-                "Updates, availability monitoring, and major upgrade guides.",
+                "Updates, redirects, availability monitoring, and major upgrade guides.",
               paths: ["run/**"],
             },
             {

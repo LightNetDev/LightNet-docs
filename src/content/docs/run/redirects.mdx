@@ -1,0 +1,175 @@
+---
+title: Manage redirects
+description: Learn how to keep published links working when you change the URL of a page or media item.
+---
+
+{/* cspell:ignore sheperd aboat */}
+
+A published URL is a promise to your users. You may have shared it by email, printed it in a book, or embedded it in a QR code. 
+A user may have bookmarked it. A search engine may have indexed it. 
+When you change a URL without a redirect, anyone who follows the old link encounters a broken promise.
+A redirect tells the browser to go to the new URL when someone visits the old one.
+Maintaining redirects is part of publishing responsibly and preserving trust in a long-lived LightNet site.
+
+See also [Link rot](https://en.wikipedia.org/wiki/Link_rot) and [URL redirection](https://en.wikipedia.org/wiki/URL_redirection) on Wikipedia.
+
+## Change a published URL
+
+The steps below demonstrate how to change a media item's URL and add a redirect from the old URL to the new one.
+
+Suppose a book's media item file had a typo that was live for several months before anyone noticed:
+ `the-good-sheperd.json`, where the filename spells `shepherd` as `sheperd`, dropping the second `h`. 
+
+   - Old URL `https://your-site.example/en/media/the-good-sheperd/`
+   - New URL `https://your-site.example/en/media/the-good-shepherd/`
+
+As the Site Administrator, you want to correct the URL and deploy the redirect at the same time so the old URL keeps working.
+
+### Update the media item and its links
+
+1. From the root of your site's Git repository, rename the media item file with `git mv`.
+
+   ```bash
+   git mv \
+     src/content/media/the-good-sheperd.json \
+     src/content/media/the-good-shepherd.json
+   ```
+
+1. Correct the filenames of related files by renaming them and editing their references in the media item's JSON.
+
+   If the book has been uploaded as a PDF to `public/files`, users may have bookmarked the URL of the book. 
+   Rename the PDF, then update its `url` in the media item JSON's [content array](/content/media-items/#content-url) to match the new filename.
+
+   ```bash
+   git mv \
+     public/files/the-good-sheperd.pdf \
+     public/files/the-good-shepherd.pdf
+   ```
+
+   Renaming the cover image file is optional as users typically do not bookmark images.
+   If you rename it, also set the [`image`](/content/media-items/#image) property to the new image path.
+
+   ```bash
+   git mv \
+     src/content/media/images/the-good-sheperd.jpg \
+     src/content/media/images/the-good-shepherd.jpg
+   ```
+
+   Changing [commonId](/content/media-items/#commonid) is optional. LightNet uses it to link translations of a media item and its value is not visible to users.
+   If you change it, use the same new value on all translations so they stay linked.
+
+   If you make all three updates, these properties in the media item JSON change as shown below.
+
+   ```diff lang="json" title="src/content/media/the-good-shepherd.json"
+    {
+      "content": [
+        {
+          "type": "link",
+   -      "url": "/files/the-good-sheperd.pdf"
+   +      "url": "/files/the-good-shepherd.pdf"
+        }
+      ],
+   -  "image": "./images/the-good-sheperd.jpg",
+   +  "image": "./images/the-good-shepherd.jpg",
+   -  "commonId": "the-good-sheperd"
+   +  "commonId": "the-good-shepherd"
+    }
+   ```
+
+1. If your site refers to the book by its old URL or filename, update those references. 
+   For example, a link in a [Highlight Section](/build/pages/highlight-section/#link) on your homepage might point to the old URL. 
+   For example, if an [internal link](/build/pages/create-internal-links/) comes from a custom component that looks up the book with `getEntry`, update the call.
+
+   From the root of your site's Git repository, search for the misspelling.
+
+   ```bash
+   git --no-pager grep -n -F 'sheperd'
+   ```
+
+### Change a page URL
+
+For a page whose URL comes from a file in `src/pages`, rename the page file to change its URL. Run `git mv` from the root of your site's Git repository.
+Update [internal links](/build/pages/create-internal-links/), [add the redirect](#create-redirects), and [test it after deployment](#test-redirects).
+See [Pages fundamentals](/build/pages/fundamentals/#defining-routes-with-the-pages-folder).
+
+In this example, the About page's URL contains a typo `aboat`.
+
+```bash
+git mv src/pages/en/aboat.astro src/pages/en/about.astro
+```
+
+
+### Create redirects
+
+1. Add a permanent redirect to `public/_redirects` by entering a comment, the old URL path, the new URL path, and the HTTP status. Use `301` for the permanent URL change.
+
+
+   Point each old URL directly to its final [canonical URL](/deploy/search-engines/#canonical-urls). Include the trailing slash for page URLs. End uploaded file URLs with the filename.
+
+   ```text
+   # December 2026. Fix The Good Shepherd typo
+   /en/media/the-good-sheperd/ /en/media/the-good-shepherd/ 301
+   /files/the-good-sheperd.pdf /files/the-good-shepherd.pdf 301
+   ```
+
+1. Commit and push your changes to GitHub. Wait for the deployment to complete, then [test the redirect](#test-redirects).
+
+See the Cloudflare Workers documentation for [Redirects](https://developers.cloudflare.com/workers/static-assets/redirects/) for rule syntax, matching order, and dynamic redirects.
+Cloudflare allows up to 2,000 static redirects per `_redirects` file.
+
+### Test redirects
+
+Test every new redirect after deployment to Cloudflare. Run `curl -IL` on the old URL to follow the redirect and check the response from the new URL.
+
+```text
+$ curl -IL "https://your-site.example/en/media/the-good-sheperd/"
+HTTP/2 301
+location: /en/media/the-good-shepherd/
+
+HTTP/2 200
+```
+
+- Confirm that the old URL returns the intended initial status, usually `301`.
+- Confirm that the first `Location` header points directly to the new canonical URL.
+- Confirm that the final URL returns the expected successful response, usually `200`.
+- Inspect the full chain for unexpected hops, loops, or `404` responses. If you find one, correct the redirect or its destination, then redeploy and test the original URL again.
+
+See the [curl manual](https://curl.se/docs/manpage.html) for details on `-I` and `-L`.
+
+#### Test in a browser
+
+If your ministry uses a web application firewall (WAF), such as the one available on a paid Cloudflare plan, a `curl` check may receive a `403 Forbidden` response.
+
+If that happens, manually open the original URL in a browser. Confirm that you reach the expected URL and that the intended page or file opens.
+
+Optionally inspect each redirect hop, by using the **Network** tab in your browser's developer tools.
+
+## Review redirects periodically
+
+An old redirect can stop working if its destination moves again or if your hosting changes. 
+Every few months, test a few of the rules in `public/_redirects`.
+
+See [Test redirects](#test-redirects).
+
+## Move your site to a new domain
+
+If your ministry changes its name, you may want to buy a new domain for your LightNet site. Keep renewing the old domain so links already shared in books, QR codes, and bookmarks can keep working.
+
+1. Register the new domain and [set it up as the public address for your LightNet site](/deploy/custom-domain/). Verify that the site works at the new HTTPS address before redirecting traffic from the old one.
+1. Keep DNS and HTTPS active for the old web hostnames. Create one permanent redirect rule in the Cloudflare dashboard that matches the old site's hostnames and forwards requests to the new hostname, preserving the path and query string. See [Redirect one domain to another](https://developers.cloudflare.com/fundamentals/manage-domains/redirect-domain/).
+1. Keep the existing rules in the LightNet site's `public/_redirects`. The misspelled URL in this example goes through two redirects. The first switches domains, and the second corrects the path.
+
+   ```text
+   $ curl -IL "https://old-site.example/en/media/the-good-sheperd/"
+   HTTP/2 301
+   location: https://new-site.example/en/media/the-good-sheperd/
+
+   HTTP/2 301
+   location: https://new-site.example/en/media/the-good-shepherd/
+
+   HTTP/2 200
+   ```
+
+1. [Test the redirects](#test-redirects) from the old domain. Check the homepage and a few links to specific pages or files, especially those shared in print or QR codes. For a path that changed, check both hops and confirm that the final URL works.
+
+Include links from the old domain when you [review redirects periodically](#review-redirects-periodically).
