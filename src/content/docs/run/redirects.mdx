@@ -3,7 +3,7 @@ title: Manage redirects
 description: Learn how to keep published links working when you change the URL of a page or media item.
 ---
 
-{/* cspell:ignore sheperd */}
+{/* cspell:ignore sheperd aboat */}
 
 A published URL is a promise to your users. You may have shared it by email, printed it in a book, or embedded it in a QR code. 
 A user may have bookmarked it. A search engine may have indexed it. 
@@ -86,9 +86,22 @@ As the Site Administrator, you want to correct the URL and deploy the redirect a
    git --no-pager grep -n -F 'sheperd'
    ```
 
+### Change a page URL
+
+For a page whose URL comes from a file in `src/pages`, rename the page file to change its URL. Run `git mv` from the root of your site's Git repository.
+Update [internal links](/build/pages/create-internal-links/), [add the redirect](#create-redirects), and [test it after deployment](#test-redirects).
+See [Pages fundamentals](/build/pages/fundamentals/#defining-routes-with-the-pages-folder).
+
+In this example, the About page's URL contains a typo `aboat`.
+
+```bash
+git mv src/pages/en/aboat.astro src/pages/en/about.astro
+```
+
+
 ### Create redirects
 
-1. Add permanent redirects to `public/_redirects` by entering a comment, the old URL path, the new URL path, and the HTTP status. Use `301` for the permanent URL change.
+1. Add a permanent redirect to `public/_redirects` by entering a comment, the old URL path, the new URL path, and the HTTP status. Use `301` for the permanent URL change.
 
 
    Point each old URL directly to its final [canonical URL](/deploy/search-engines/#canonical-urls). Include the trailing slash for page URLs. End uploaded file URLs with the filename.
@@ -106,44 +119,38 @@ Cloudflare allows up to 2,000 static redirects per `_redirects` file.
 
 ### Test redirects
 
-Test every new redirect after deployment on a Cloudflare preview or production URL. Cloudflare applies the rules in `public/_redirects` to static asset requests. The Astro development server serves files from `public/` as-is, so use the deployed site to verify the rules. See the [Astro `publicDir` reference](https://docs.astro.build/en/reference/configuration-reference/#publicdir).
+Test every new redirect after deployment on a Cloudflare preview or production URL.
 
-Replace the example hostname with the hostname of the deployment you're testing.
+Use `curl -IL` to follow the redirect and check the final response.
 
-```bash
-curl -I "https://your-site.example/en/media/the-good-sheperd/"
-curl -IL "https://your-site.example/en/media/the-good-sheperd/"
+```text
+$ curl -IL "https://your-site.example/en/media/the-good-sheperd/"
+HTTP/2 301
+location: /en/media/the-good-shepherd/
+
+HTTP/2 200
 ```
-
-`curl -I` shows the response headers for the initial request. Use it to inspect the HTTP status and `Location` header. `curl -IL` follows redirects and shows the headers at each hop through the final response.
 
 - Confirm that the old URL returns the intended initial status, usually `301`.
 - Confirm that the first `Location` header points directly to the new canonical URL.
 - Confirm that the final URL returns the expected successful response, usually `200`.
-- Repeat the request with a representative query string when parameters need to survive the redirect. Check that they reach the final URL with the expected values.
-- Request the old path with and without a trailing slash. Confirm that each variant behaves as intended.
-- Try representative values for dynamic redirects. Check that the first `Location` contains the expected substitutions.
-- Inspect the full chain for unexpected hops, loops, or `404` responses.
+- Inspect the full chain for unexpected hops, loops, or `404` responses. If you find one, correct the redirect or its destination, then redeploy and test the original URL again.
 
-### Change a page URL
+See the [curl manual](https://curl.se/docs/manpage.html) for details on `-I` and `-L`.
 
-For a page whose URL comes from a file in `src/pages`, rename the page file to change its URL. For example, if an About us page was published at `/en/about-use/`, rename `src/pages/en/about-use.astro` to `src/pages/en/about-us.astro`. Then update internal links, [add the redirect](#create-redirects) from `/en/about-use/` to `/en/about-us/`, and [test it after deployment](#test-redirects). See [Pages fundamentals](/build/pages/fundamentals/#defining-routes-with-the-pages-folder).
+#### Test in a browser
+
+If your ministry uses Cloudflare's web application firewall (WAF), for example through a paid Cloudflare plan, a `curl` check may receive a `403 Forbidden` response.
+
+If that happens, manually open the original URL in a browser. Confirm that you reach the expected URL and that the intended page or file opens.
+
+Optionally inspect each redirect hop, by using the **Network** tab in your browser's developer tools.
 
 ## Review redirects periodically
 
-Periodically test a sample of the rules in `public/_redirects`. Use `curl -I` to check the first status and `Location` header.
+An old redirect can stop working if its destination moves again or if your hosting changes. Every few months, test a sample of the rules in `public/_redirects`, starting with links your ministry still shares or has printed.
 
-```text
-$ curl -I "https://your-site.example/en/media/the-good-sheperd/"
-HTTP/2 301
-location: https://your-site.example/en/media/the-good-shepherd/
-```
-
-### Test in a browser
-
-If your ministry already uses Cloudflare's web application firewall (WAF), for example through a paid Cloudflare plan, an automated check may receive a `403 Forbidden` response.
-
-If that happens, manually open the original URL in a browser. Confirm that you reach the expected URL and that the intended page or file opens.
+See [Test redirects](#test-redirects).
 
 ## Move your site to a new domain
 
