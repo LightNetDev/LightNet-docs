@@ -156,6 +156,8 @@ Sitemaps and crawling instructions help search engines find your content, but do
 
 A **canonical URL** is the preferred address for a page when the same content is available at more than one URL. LightNet includes a `rel="canonical"` link in the page's HTML to signal that preference to search engines. See Google's [guide to canonical URLs](https://developers.google.com/search/docs/crawling-indexing/canonicalization).
 
+Google Search uses a `301` redirect as a signal that the [destination should become the canonical URL](https://developers.google.com/search/docs/crawling-indexing/301-redirects#overview-of-redirect-types).
+
 By default, LightNet builds canonical URLs from the `site` setting in `astro.config.mjs` and uses a trailing slash. For example, the canonical URL of an About page is `https://your-site.example/en/about/`. For a media item details page, LightNet uses the URL in the default site language because changing the interface language still shows the same media item.
 
 <Aside type="tip">

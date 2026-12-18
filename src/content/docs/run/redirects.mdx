@@ -88,23 +88,21 @@ As the Site Administrator, you want to correct the URL and deploy the redirect a
 
 ### Create redirects
 
-1. Add a permanent redirect to `public/_redirects`. For a change on the same site, enter the old URL path, the new URL path, and the HTTP status. Use `301` for a permanent URL change.
+1. Add permanent redirects to `public/_redirects` by entering a comment, the old URL path, the new URL path, and the HTTP status. Use `301` for the permanent URL change.
 
-   If you rename the uploaded PDF, add a redirect from its old `/files/` URL to the new one.
 
-   Point each old URL directly to the final [canonical URL](/deploy/search-engines/#canonical-urls). LightNet uses a trailing slash in its canonical page URLs. If users use both forms of the old URL, send both to the same destination. If older redirects lead to the URL you're changing, update them to go straight to the new URL. Check that no rule sends the new URL back to an old one. Preserve query strings that users rely on.
+   Point each old URL directly to its final [canonical URL](/deploy/search-engines/#canonical-urls). Include the trailing slash for page URLs. End uploaded file URLs with the filename.
 
    ```text
-   # December 2026 Fix the sheperd typo
+   # December 2026. Fix The Good Shepherd typo
    /en/media/the-good-sheperd/ /en/media/the-good-shepherd/ 301
    /files/the-good-sheperd.pdf /files/the-good-shepherd.pdf 301
    ```
 
-1. Deploy the change and [test the redirect](#test-redirects).
+1. Commit and push your changes to GitHub. Wait for the deployment to complete, then [test the redirect](#test-redirects).
 
-1. Keep the redirect in version control as part of the site's historical URL inventory. Add a `#` comment above the rule in `public/_redirects`. Start with the month and year, then record why you added the rule and, if known, where the old URL was published.
-
-See the [Cloudflare Workers documentation for `_redirects`](https://developers.cloudflare.com/workers/static-assets/redirects/) for rule syntax, matching order, and dynamic redirects.
+See the Cloudflare Workers documentation for [Redirects](https://developers.cloudflare.com/workers/static-assets/redirects/) for rule syntax, matching order, and dynamic redirects.
+Cloudflare allows up to 2,000 static redirects per `_redirects` file.
 
 ### Test redirects
 
